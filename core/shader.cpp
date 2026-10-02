@@ -323,21 +323,22 @@ std::vector <ShaderPath> ShaderManager::paths = {
     // 2D
 
     ShaderPath("ShaderPath Not Initialized", "ShaderPath Not Initialized"),
-    ShaderPath("ecs/generic2d.vert",        "ecs/albedo.frag"),
+    ShaderPath("ecs/generic2d.vert"        , "ecs/albedo.frag"),
 
-    ShaderPath("ecs/generic2d.vert",        "ecs/phong.frag", true),
-    ShaderPath("ecs/norm2d.vert",           "ecs/normPhong.frag", true),
-    ShaderPath("ecs/instance2d.vert",       "ecs/phong.frag", true),
+    ShaderPath("ecs/generic2d.vert"        , "ecs/phong.frag", true),
+    ShaderPath("ecs/norm2d.vert"           , "ecs/normPhong.frag", true),
+    ShaderPath("ecs/instance2d.vert"       , "ecs/phong.frag", true),
 
-    ShaderPath("ecs/generic2d.vert",        "ecs/pbr.frag", true),
-    ShaderPath("ecs/norm2d.vert",           "ecs/normPbr.frag", true),
-    ShaderPath("ecs/instance2d.vert",       "ecs/pbr.frag", true),
+    ShaderPath("ecs/generic2d.vert"        , "ecs/pbr.frag", true),
+    ShaderPath("ecs/norm2d.vert"           , "ecs/normPbr.frag", true),
+    ShaderPath("ecs/instance2d.vert"       , "ecs/pbr.frag", true),
 
-    ShaderPath("deferred/gbuffer2d.vert",   "deferred/ecs_gbuffer.frag"),
-    ShaderPath("deferred/gbuffer_normalTex2d.vert",   "deferred/gbuffer_normalTex.frag"),
-    ShaderPath("ShaderPath Not Initialized", "ShaderPath Not Initialized"),
+    ShaderPath("deferred/gbuffer2d.vert"          , "deferred/ecs_gbuffer.frag"),
+    ShaderPath("deferred/gbuffer_normalTex2d.vert", "deferred/gbuffer_normalTex.frag"),
+    ShaderPath("ShaderPath Not Initialized"       , "ShaderPath Not Initialized"),
 
-    ShaderPath("ecs/p2d.vert",              "ecs/p2d.frag", true)
+    ShaderPath("ecs/p2d.vert"     , "ecs/p2d.frag", true),
+    ShaderPath("cloth/cloth.vert" , "cloth/cloth.frag")
 };
 
 std::vector <ShaderPath> ShaderManager::pathUtil = {

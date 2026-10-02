@@ -205,5 +205,4 @@ void main() {
     
     if (particles[id].position.w > 360.0) particles[id].position.w -= 360.0;
     if (particles[id].position.w < -360.0) particles[id].position.w += 360.0;
-
 }

@@ -33,6 +33,9 @@ void Scene2::init() {
     gun       = entityManager.createEntity();
     campfire  = entityManager.createEntity();
     flames    = entityManager.createEntity();
+    // cloth     = entityManager.createEntity();
+
+    cloth.init();
 
     mainCamera = entityManager.createEntity();
 
@@ -97,6 +100,34 @@ void Scene2::init() {
 
         Camera::activeCamera = &componentManager.get<CameraComponent>(mainCamera).camera;
     }
+
+    // cloth
+    // {
+    //     TransformComponent transform;
+    //     transform.position = glm::vec3(0.0f, 2.0f, 0.0f);
+    //     transform.rotation = glm::vec3(0.0f);
+    //     transform.scale    = glm::vec3(1.0f);
+
+    //     transform.computeModel();
+
+    //     MeshComponent mesh = EntityShapes::instance().square;
+
+    //     MaterialComponent material;
+    //     material.shader = gfx::shader::S2D_PBR;
+
+    //     material.albedo = AssetManager::loadTexture("assets/textures/cloth-texture.png");
+    //     material.gbufferShader = gfx::shader::S2D_GBUFFER;
+
+    //     material.metallic  = material.albedo;
+    //     material.roughness = material.albedo;
+
+    //     BoundingAABBComponent aabb = createAABB(transform, mesh);
+
+    //     componentManager.addComponent(cloth, transform);
+    //     componentManager.addComponent(cloth, mesh);
+    //     componentManager.addComponent(cloth, material);
+    //     componentManager.addComponent(cloth, aabb);
+    // }
 
     // wood_box
     {
@@ -862,6 +893,7 @@ void Scene2::update(const float deltaTime) {
     // computeShader.use();
     // computeShader.setFloat("time", c_time);
     gpuEmitter.update(deltaTime);
+    cloth.update(deltaTime);
 }
 
 void Scene2::render() const {
@@ -894,6 +926,8 @@ void Scene2::renderLight() const {
         env->draw();
         glDepthFunc(GL_LESS);
     }
+
+    cloth.render();
 
     const CameraComponent& cameraComponent = ecs.componentManager.get<CameraComponent>(mainCamera);
     if (Camera::activeCamera != &cameraComponent.camera) cameraComponent.renderFrustum();

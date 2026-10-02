@@ -52,6 +52,7 @@ namespace gfx::shader {
         S2D_GBUFFER_NORM,
         S2D_GBUFFER_INSTANCE,
         S2D_PARALLAX,
+        S2D_CLOTH,
 
         SHADER_TOTAL_COUNT
     };

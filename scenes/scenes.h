@@ -15,6 +15,12 @@
 
 #include "core/shader/uniforms.h"
 
+////////////////////////// TESTING //////////////////////////////
+
+#include "ecs/cloth.h"
+
+////////////////////////// TESTING //////////////////////////////
+
 namespace scene_var {
     const float speed = 3.0f;
 };
@@ -66,7 +72,10 @@ class Scene2 : public Scene {
     Entity mainCamera;
     Entity campfire;
     Entity flames;
+    // Entity cloth;
     Entity crowd[1000];
+
+    CPUCloth cloth;
 
     ECS ecs;
     Environment* env;

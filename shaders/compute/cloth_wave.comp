@@ -1,0 +1,125 @@
+#version 450 core
+
+layout (local_size_x = 16, local_size_y = 16) in;
+
+const vec3 gravity = 9.8f;
+
+const float mass = 0.1f;
+const float invMass = 1.0f / mass;
+
+const float springK = 2000.0f;
+const float dampConst = 0.1f;
+
+uniform float restLengthHori;
+uniform float restLengthVert;
+uniform float restLengthDiag;
+
+uniform float deltaTime = 0.000005f;
+
+layout (std430, binding = 0) buffer PosIn {
+    vec4 positionIn[];
+};
+
+layout (std430, binding = 1) buffer PosOut {
+    vec4 positionOut[];
+};
+
+layout (std430, binding = 2) buffer VelIn {
+    vec4 velocityIn[];
+};
+
+layout (std430, binding = 3) buffer VelOut {
+    vec4 velocityOut[];
+};
+
+void main() {
+
+    uvec3 numParticles = gl_NumWorkGroups * gl_WorkGroupSize;
+    uint index = gl_GlobalInvocationID.y * numParticles.x + gl_GlobalInvocationID.x;
+
+    vec3 p = vec3(positionIn[index]);
+
+    if (
+        gl_GlobalInvocationID.y == numParticles.y - 1 &&
+        (
+            gl_GlobalInvocationID.x == 0 ||
+            gl_GlobalInvocationID.x == numParticles.x / 4 ||
+            gl_GlobalInvocationID.x == numParticles.x * 2 / 4 ||
+            gl_GlobalInvocationID.x == numParticles.x * 3 / 4 ||
+            gl_GlobalInvocationID.x == numParticles.x - 1
+        )
+    ) {
+        positionOut[index] = vec4(p, 1.0f);
+        return;
+    }
+
+    vec3 v;
+    vec3 force = gravity * mass;
+
+    // Above
+    if (gl_GlobalInvocationID.y < numParticles.y - 1) {
+
+        v = positionIn[index + numParticles.x].xyz - p;
+        force += normalize(v) * springK * (length(v) - restLengthVert);
+    }
+
+    // Below
+    if (gl_GlobalInvocationID.y > 0) {
+        
+        v = positionIn[index - numParticles.x].xyz - p;
+        force += normalize(v) * springK * (length(v) - restLengthVert);
+    }
+
+    // Left
+    if (gl_GlobalInvocationID.x > 0) {
+        
+        v = positionIn[index - 1].xyz - p;
+        force += normalize(v) * springK * (length(v) - restLengthHori);
+    }
+
+    // Right
+    if (gl_GlobalInvocationID.x < numParticles.x - 1) {
+        
+        v = positionIn[index + 1].xyz - p;
+        force += normalize(v) * springK * (length(v) - restLengthHori);
+    }
+
+    // Diagonals
+    // Upper-Left
+    if (gl_GlobalInvocationID.x > 0 && gl_GlobalInvocationID.y < (numParticles.y - 1)) {
+        
+        v = positionIn[index + numParticles.x - 1].xyz - p;
+        force += normalize(v) * springK * (length(v) - restLengthDiag);
+    }
+
+    // Upper-Right
+    if (gl_GlobalInvocationID.x < (numParticles.x - 1) && gl_GlobalInvocationID.y < (numParticles.y - 1)) {
+        
+        v = positionIn[index + numParticles.x + 1].xyz - p;
+        force += normalize(v) * springK * (length(v) - restLengthDiag);
+    }
+
+    // Lower-Left
+    if (gl_GlobalInvocationID.x > 0 && gl_GlobalInvocationID.y > 0) {
+        
+        v = positionIn[index - numParticles.x - 1].xyz - p;
+        force += normalize(v) * springK * (length(v) - restLengthDiag);
+    }
+
+    // Lower-Right
+    if (gl_GlobalInvocationID.x < (numParticles.x - 1) && gl_GlobalInvocationID.y > 0) {
+        
+        v = positionIn[index - numParticles.x + 1].xyz - p;
+        force += normalize(v) * springK * (length(v) - restLengthDiag);
+    }
+
+    vec3 vel = vec3(velocityIn[index]);
+    force += -vel * dampConst;
+
+    // semi-implicit Euler integrator
+    vec3 a = force * invMass;
+    vec3 newVelocity = vel + a * deltaTime;
+
+    positionOut[index] = vec4(p + newVelocity * deltaTime + 0.5 * a * deltaTime * deltaTime, 1.0f);
+    velocityOut[index] = vec4(newVelocity, 1.0f);
+}

@@ -56,6 +56,7 @@ set(
 
     ecs/entity.cpp
     ecs/component.cpp
+    ecs/cloth.cpp
 )
 
 set(
