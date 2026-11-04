@@ -1,8 +1,5 @@
 #include "cloth.h"
 #include "core/shader.h"
-#include "core/input.h"
-
-#include <iostream>
 
 const glm::vec3 gravity = {0.0f, -9.81f, 0.0f};
 
@@ -178,13 +175,9 @@ void CPUCloth::update(const float deltaTime) {
 
             ClothVertex& vertex = vertices[y * grids.x + x];
 
-            // vertex.velocity = gravity * deltaTime;
+            // vertex.velocity += gravity * deltaTime;
             vertex.position += vertex.velocity * deltaTime;
 
-            if (Input::isKeyPressed(GLFW_KEY_APOSTROPHE)) {
-                vertex.position.z += 0.1f;
-            }
-            // std::cout << "pressing\n";
         }
     }
 
@@ -202,7 +195,7 @@ void CPUCloth::render() const {
     const Shader shader = ShaderManager::getShader(gfx::shader::S2D_CLOTH);
 
     shader.use();
-    shader.setMat4("model", glm::mat4(1.0f));
+    shader.setMat4("model", glm::mat4(0.5f));
 
     glBindVertexArray(VAO);
     glDrawElements(GL_TRIANGLES, indicesCount, GL_UNSIGNED_INT, nullptr);
