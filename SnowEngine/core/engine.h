@@ -15,10 +15,17 @@ public:
     void update(const float dt);
     void terminate();
 
+    bool isRunning() const { return is_running; }
+
+    Window&   getWindow()   { return window; }
+    Renderer& getRenderer() { return renderer; }
+
 private:
 
     Window   window;
     Renderer renderer;
 
     Timer globalTimer;
+
+    bool is_running;
 };

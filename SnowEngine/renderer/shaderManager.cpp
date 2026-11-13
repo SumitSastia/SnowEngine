@@ -2,9 +2,217 @@
 
 #include <glad/glad.h>
 
-#include "utils2/assert.h"
-#include "utils2/logger.h"
-#include "utils2/fileUtils.h"
+#include "utils/assert.h"
+#include "utils/logger.h"
+#include "utils/fileUtils.h"
+
+#include <vector>
+#include <utility>
+
+struct DefaultShaders {
+
+    std::string name;
+    std::string vertPath;
+    std::string fragPath;
+
+    DefaultShaders(
+        std::string name,
+        std::string vertPath,
+        std::string fragPath
+    ):
+        name(name),
+        vertPath(vertPath),
+        fragPath(fragPath) {
+    }
+};
+
+struct DefaultGeomShaders {
+
+    std::string name;
+    std::string vertPath;
+    std::string geomPath;
+    std::string fragPath;
+
+    DefaultGeomShaders(
+        std::string name,
+        std::string vertPath,
+        std::string geomPath,
+        std::string fragPath
+    ):
+        name(name),
+        vertPath(vertPath),
+        geomPath(geomPath),
+        fragPath(fragPath) {
+    }
+};
+
+struct DefaultComputeShaders {
+
+    std::string name;
+    std::string compPath;
+
+    DefaultComputeShaders(
+        std::string name,
+        std::string compPath
+    ):
+        name(name),
+        compPath(compPath) {
+    }
+};
+
+// --------------------------------------------------------------------------------------------- //
+
+const std::vector <DefaultShaders> default_shaders = {
+
+    // 3D Shaders
+
+    { "light3D",  "lights/ecs.vert",    "lights/light.frag" },
+    { "albedo3D", "ecs/generic3d.vert", "ecs/albedo.frag" },
+    
+    { "phong3D",     "ecs/generic3d.vert",  "ecs/phong.frag" },
+    { "phongNorm3D", "ecs/norm3d.vert",     "ecs/normPhong.frag" },
+    { "phongInst3D", "ecs/instance3d.vert", "ecs/phong.frag" },
+    
+    { "pbr3D",     "ecs/generic3d.vert",  "ecs/pbr.frag" },
+    { "pbrNorm3D", "ecs/norm3d.vert",     "ecs/normPbr.frag" },
+    { "pbrInst3D", "ecs/instance3d.vert", "ecs/pbr.frag" },
+
+    { "gbuffer3D",     "deferred/gbuffer3d.vert", "deferred/ecs_gbuffer.frag" },
+    { "gbufferNorm3D", "deferred/gbuffer_normalTex3d.vert", "deferred/gbuffer_normalTex.frag" },
+    { "gbufferInst3D", "deferred/gbufferInst.vert", "deferred/ecs_gbuffer.frag" },
+
+    // 2D Shaders
+
+    { "albedo2D", "ecs/generic2d.vert", "ecs/albedo.frag" },
+
+    { "phong2D",     "ecs/generic2d.vert",  "ecs/phong.frag" },
+    { "phongNorm2D", "ecs/norm2d.vert",     "ecs/normPhong.frag" },
+    { "phongInst2D", "ecs/instance2d.vert", "ecs/phong.frag" },
+
+    { "pbr2D",     "ecs/generic2d.vert",  "ecs/pbr.frag" },
+    { "pbrNorm2D", "ecs/norm2d.vert",     "ecs/normPbr.frag" },
+    { "pbrInst2D", "ecs/instance2d.vert", "ecs/pbr.frag" },
+
+    { "gbuffer2D",     "deferred/gbuffer2d.vert", "deferred/ecs_gbuffer.frag" },
+    { "gbufferNorm2D", "deferred/gbuffer_normalTex2d.vert", "deferred/gbuffer_normalTex.frag" },
+
+    { "parallax2D", "ecs/p2d.vert", "ecs/p2d.frag" },
+    { "cloth2D", "cloth/cloth.vert", "cloth/cloth.frag" },
+
+    // Utils
+
+    { "text", "text/text.vert", "text/text.frag" },
+    { "line", "line/line.vert", "line/line.frag" },
+    
+    { "wireframe3D", "wireframe/generic3d.vert", "wireframe/wireframe.frag" },
+    { "skybox", "cubeMap/env.vert", "cubeMap/env.frag" },
+
+    { "particle_colored",  "obj2d/particle.vert", "obj2d/particle_colored.frag" },
+    { "particle_textured", "obj2d/particle.vert", "obj2d/particle_textured.frag" },
+
+    { "softParticle_colored",  "obj2d/particle.vert", "obj2d/particle_colored_soft.frag" },
+    { "softParticle_textured", "obj2d/particle.vert", "obj2d/particle_textured_soft.frag" },
+
+    { "particleInst_colored",  "obj2d/instance.vert", "obj2d/particle_colored.frag" },
+    { "particleInst_textured", "obj2d/instance.vert", "obj2d/particle_textured.frag" },
+
+    { "softParticleInst_colored",  "obj2d/instance.vert", "obj2d/particle_colored_soft.frag" },
+    { "softParticleInst_textured", "obj2d/instance.vert", "obj2d/particle_textured_soft.frag" },
+
+    { "gpu_particles",  "obj2d/gpuParticle.vert", "obj2d/gpuParticle.frag" },
+
+    // Shadow
+
+    {
+        "directLightShadow",
+        "directShadow/directShadow.vert",
+        "directShadow/directShadow.frag"
+    },
+    {
+        "directLightShadow_instanced",
+        "directShadow/directShadowInstanced.vert",
+        "directShadow/directShadow.frag"
+    },
+
+    // FrameBuffer
+
+    { "frame_default", "frameBuffs/default_fb.vert", "frameBuffs/default_fb.frag" },
+    { "frame_hdr",     "frameBuffs/default_fb.vert", "frameBuffs/hdr_frame.frag" },
+    { "frame_bloom",   "frameBuffs/default_fb.vert", "frameBuffs/bloom.frag" },
+    { "frame_blur",    "frameBuffs/default_fb.vert", "frameBuffs/blur.frag" },
+    { "frame_depth",   "frameBuffs/default_fb.vert", "frameBuffs/depth.frag" },
+
+    { "equirect_to_cubemap", "cubeMap/rect2cube.vert", "cubeMap/rect2cube.frag" },
+    { "blur_cubemap",        "cubeMap/env.vert", "cubeMap/convolution.frag" },
+    { "prefilter_cubemap",   "cubeMap/env.vert", "cubeMap/prefilter.frag" },
+
+    { "brdf", "frameBuffs/default_fb.vert", "cubeMap/brdf.frag" },
+    { "ssao", "frameBuffs/default_fb.vert", "ssao/ssao.frag" },
+    { "ssao_blur", "frameBuffs/default_fb.vert", "ssao/ssaoBlur.frag" },
+
+    { "deferredRendering", "frameBuffs/default_fb.vert", "frameBuffs/deferred.frag" }
+};
+
+const std::vector <DefaultGeomShaders> default_shaders_geom = {
+
+    {
+        "pointLightShadow",
+        "pointShadow/shadow.vert",
+        "pointShadow/shadow.geom",
+        "pointShadow/shadow.frag"
+    },
+    {
+        "pointLightShadow_instanced",
+        "pointShadow/instancedShadow.vert",
+        "pointShadow/shadow.geom",
+        "pointShadow/shadow.frag"
+    }
+};
+
+const std::vector <DefaultComputeShaders> default_shaders_comp = {
+
+    { "ssbo_particles", "compute/updateParticle.comp" }
+};
+
+// --------------------------------------------------------------------------------------------- //
+
+std::unordered_map <std::string, Shader> ShaderManager::loadedShaders {};
+
+// --------------------------------------------------------------------------------------------- //
+
+bool ShaderManager::initShaders() {
+
+    std::string basePath = "../shaders/";
+
+    for (const auto& shader: default_shaders) {
+
+        ShaderManager::load(
+            shader.name,
+            basePath + shader.vertPath,
+            basePath + shader.fragPath
+        );
+    }
+
+    for (const auto& shader: default_shaders_geom) {
+
+        ShaderManager::load(
+            shader.name,
+            basePath + shader.vertPath,
+            basePath + shader.geomPath,
+            basePath + shader.fragPath
+        );
+    }
+    
+    for (const auto& shader: default_shaders_comp) {
+
+        ShaderManager::load(
+            shader.name,
+            basePath + shader.compPath
+        );
+    }
+
+    return true;
+}
 
 bool ShaderManager::duplicateShader(const std::string name) {
 
@@ -19,13 +227,33 @@ bool ShaderManager::duplicateShader(const std::string name) {
     return false;
 }
 
-const Shader& ShaderManager::get(const std::string name) const {
-    return loadedShaders.at(name);
+const Shader& ShaderManager::get(const std::string name) {
+    
+    auto it = loadedShaders.find(name);
+
+    if (it == loadedShaders.end()) {
+
+        Logger::abort("Unknown shader: '{}'", name);
+        std::unreachable();
+    }
+
+    return it->second;
 }
+
+void ShaderManager::terminate() {
+
+    for (auto& shader: loadedShaders) {
+        shader.second.destroy();
+    }
+
+    loadedShaders.clear();
+}
+
+// --------------------------------------------------------------------------------------------- //
 
 const Shader& ShaderManager::load(
     const std::string name,
-    const char* compPath
+    const std::string& compPath
 ) {
     const bool success = loadString(name, loadFile(compPath));
 
@@ -39,8 +267,8 @@ const Shader& ShaderManager::load(
 
 const Shader& ShaderManager::load(
     const std::string name,
-    const char* vertPath,
-    const char* fragPath
+    const std::string& vertPath,
+    const std::string& fragPath
 ) {
     const bool success = loadString(name, loadFile(vertPath), loadFilePreprocess(fragPath));
 
@@ -54,9 +282,9 @@ const Shader& ShaderManager::load(
 
 const Shader& ShaderManager::load(
     const std::string name,
-    const char* vertPath,
-    const char* geomPath,
-    const char* fragPath
+    const std::string& vertPath,
+    const std::string& geomPath,
+    const std::string& fragPath
 ) {
     const bool success = loadString(name, loadFile(vertPath), loadFile(geomPath), loadFilePreprocess(fragPath));
 

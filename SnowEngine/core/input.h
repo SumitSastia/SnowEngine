@@ -12,7 +12,7 @@ class Input {
 
 public:
 
-    static bool init();
+    static bool init(GLFWwindow* window);
     static void update();
 
     static void track_mouse(GLFWwindow* window);

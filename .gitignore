@@ -42,7 +42,10 @@
 
 # folders
 build
+build2
 .vscode
+docs/prompts.txt
+logs
 
 # zip files
 *.zip

@@ -5,8 +5,13 @@ float Input::cursor_dy = 0.0f;
 
 float Input::scroll_offset = 0.0f;
 
-bool Input::init() {
+bool Input::init(GLFWwindow* window) {
 
+    glfwSetKeyCallback(window, key_callback);
+    glfwSetScrollCallback(window, scroll_callback);
+    glfwSetMouseButtonCallback(window, mouseButton_callback);
+
+    return true;
 }
 
 void Input::update() {

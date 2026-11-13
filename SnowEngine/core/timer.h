@@ -1,13 +1,20 @@
 #pragma once
 
 #include <chrono>
-#include <cstdint>
 
 using engine_clock      = std::chrono::steady_clock;
 using engine_time_unit  = std::chrono::microseconds;
 using engine_clock_time = std::chrono::steady_clock::time_point;
 
 const std::string unit = "us";
+
+class Time {
+
+public:
+
+    static void delay(const float seconds);
+    static void delay_ms(const unsigned int milliseconds);
+};
 
 class Timer {
 
@@ -47,8 +54,3 @@ private:
     engine_clock_time startTime;
     engine_clock_time intervalTime;
 };
-
-// namespace snowEngine {
-
-//     inline Timer GlobalTimer {};
-// }

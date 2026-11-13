@@ -6,15 +6,15 @@ struct directionalLight {
     vec3 color;
 };
 
-// struct pointLight {
+struct pointLight {
 
-//     vec3 position;
-//     vec3 color;
+    vec3 position;
+    vec3 color;
 
-//     float constant;
-//     float linear;
-//     float quadratic;
-// };
+    float constant;
+    float linear;
+    float quadratic;
+};
 
 struct SpotLight {
 
@@ -75,6 +75,8 @@ uniform bool useSpotLight;
 uniform SpotLight sl;
 
 uniform float skyboxIntensity;
+
+uniform pointLight pl[MAX_LIGHTS];
 
 //-------------------------//
 
@@ -145,29 +147,29 @@ float calcDirectShadow() {
     return shadow;
 }
 
-// vec3 calcPointLight(pointLight light, vec3 tex, vec3 normal) {
+vec3 calcPointLight(pointLight light, vec3 tex, vec3 normal) {
 
-//     // Diffuse
-//     vec3  light_dir    = normalize(light.position - vPos);
-//     float diffuse      = max(dot(normal, light_dir), 0.0);
-//     vec3  diffuseLight = diffuse * tex * light.color;
+    // Diffuse
+    vec3  light_dir    = normalize(light.position - vPos);
+    float diffuse      = max(dot(normal, light_dir), 0.0);
+    vec3  diffuseLight = diffuse * tex * light.color;
 
-//     // diffuseLight = vec3(0.0);
+    // diffuseLight = vec3(0.0);
 
-//     // Specular
-//     vec3 view_dir    = normalize(camPos - vPos);
-//     vec3 reflect_dir = reflect(-light_dir, normal);
+    // Specular
+    vec3 view_dir    = normalize(camPos - vPos);
+    vec3 reflect_dir = reflect(-light_dir, normal);
 
-//     float spec          = pow(max(dot(view_dir, reflect_dir), 0.0), 32.0);
-//     vec3  specularLight = spec * tex * light.color;
+    float spec          = pow(max(dot(view_dir, reflect_dir), 0.0), 32.0);
+    vec3  specularLight = spec * tex * light.color;
 
-//     // Attenuation
-//     float frag_dist   = length(light.position - vPos);
-//     float attenuation = 1.0 / (light.constant + light.linear*frag_dist + light.quadratic*frag_dist*frag_dist);
+    // Attenuation
+    float frag_dist   = length(light.position - vPos);
+    float attenuation = 1.0 / (light.constant + light.linear*frag_dist + light.quadratic*frag_dist*frag_dist);
 
-//     return (attenuation * (diffuseLight + specularLight));
-//     // return (diffuseLight + specularLight);
-// }
+    return (attenuation * (diffuseLight + specularLight));
+    // return (diffuseLight + specularLight);
+}
 
 // vec3 calcPointLight_OnlyDiffuse(pointLight light, vec3 tex, vec3 normal) {
 

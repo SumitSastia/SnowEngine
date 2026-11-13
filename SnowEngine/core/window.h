@@ -1,5 +1,6 @@
 #pragma once
 
+#define GLFW_INCLUDE_NONE
 #include <GLFW/glfw3.h>
 
 constexpr unsigned int WINDOW_W = 1280U;
@@ -13,6 +14,8 @@ public:
     void terminate();
 
     void toggleVsync(const bool vsync);
+
+    GLFWwindow* getWindow() const { return window; }
 
 private:
 

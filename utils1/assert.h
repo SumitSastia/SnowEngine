@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cassert>
 #include <iostream>
 
 // REMOVE THIS DURING RELEASE-BUILD
@@ -18,6 +19,3 @@
 #else
     #define SNOW_ASSERT(x,msg)
 #endif
-
-#define LOG_INFO(msg) std::cout << "[INFO] " << msg << '\n'
-#define LOG_WARN(msg) std::cout << "[WARNING] " << msg << '\n'

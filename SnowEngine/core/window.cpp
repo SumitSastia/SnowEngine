@@ -1,6 +1,6 @@
-#include "window.h"
 #include <iostream>
 
+#include "window.h"
 #include <glad/glad.h>
 
 bool Window::init() {
@@ -36,7 +36,7 @@ bool Window::init() {
     window = glfwCreateWindow(
         WINDOW_W, WINDOW_H,
         "SnowEngine 1.0",
-        monitor, nullptr
+        nullptr, nullptr
     );
 
     if (!window) {
@@ -55,14 +55,14 @@ bool Window::init() {
         return false;
     }
 
-    gladLoadGLLoader((GLADloadproc)glfwGetProcAddress);
+    // gladLoadGLLoader((GLADloadproc)glfwGetProcAddress);
 
     // Window Configurations //
 
     const GLFWvidmode* videoMode = glfwGetVideoMode(monitor);
 
-    const unsigned int win_Xpos = videoMode->width/2  - WINDOW_W/2;
-    const unsigned int win_Ypos = videoMode->height/2 - WINDOW_H/2;
+    const unsigned int win_Xpos = (videoMode->width  - WINDOW_W) / 2;
+    const unsigned int win_Ypos = (videoMode->height - WINDOW_H) / 2;
 
     glfwSetWindowPos(window, win_Xpos, win_Ypos);
     glfwSetWindowAttrib(window, GLFW_RESIZABLE, GLFW_FALSE);
@@ -80,5 +80,7 @@ void Window::toggleVsync(const bool vsync) {
 }
 
 void Window::terminate() {
-
+    
+    glfwDestroyWindow(window);
+    glfwTerminate();
 }

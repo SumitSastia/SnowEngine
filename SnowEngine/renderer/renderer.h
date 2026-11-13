@@ -1,5 +1,8 @@
 #pragma once
 
+#define GLFW_INCLUDE_NONE
+#include <GLFW/glfw3.h>
+
 class Renderer {
 
 public:
@@ -10,7 +13,28 @@ public:
     void clear();
     void render();
 
+    void toggleBlending(const bool state);
+    void toggleDepthTest(const bool state);
+    void toggleCulling(const bool state);
+
+    void resetBlending();
+    void resetDepth();
+    void resetCulling();
+
+    void invertCullFace() {}
+
+    void startFrame();
+    void endFrame(GLFWwindow* window);
+
+    void setViewport(unsigned int width, unsigned int height) const;
+
 private:
 
+    bool currBlendState;
+    bool currDepthState;
+    bool currCullState;
 
+    bool lastBlendState;
+    bool lastDepthState;
+    bool lastCullState;
 };

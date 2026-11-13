@@ -9,42 +9,45 @@ class ShaderManager {
 
 public:
 
-    const Shader& get(const std::string name) const;
+    static bool initShaders();
+    static void terminate();
+
+    static const Shader& get(const std::string name);
 
     //-------------------------------------------------//
 
-    const Shader& load(
+    static const Shader& load(
         const std::string name,
-        const char* compPath
+        const std::string& compPath
     );
 
-    const Shader& load(
+    static const Shader& load(
         const std::string name,
-        const char* vertPath,
-        const char* fragPath
+        const std::string& vertPath,
+        const std::string& fragPath
     );
 
-    const Shader& load(
+    static const Shader& load(
         const std::string name,
-        const char* vertPath,
-        const char* geomPath,
-        const char* fragPath
+        const std::string& vertPath,
+        const std::string& geomPath,
+        const std::string& fragPath
     );
 
     //-------------------------------------------------//
 
-    bool loadString(
+    static bool loadString(
         const std::string  name,
         const std::string& compSrc
     );
 
-    bool loadString(
+    static bool loadString(
         const std::string  name,
         const std::string& vertSrc,
         const std::string& fragSrc
     );
 
-    bool loadString(
+    static bool loadString(
         const std::string  name,
         const std::string& vertSrc,
         const std::string& geomSrc,
@@ -53,6 +56,7 @@ public:
 
 private:
 
-    std::unordered_map <std::string, Shader> loadedShaders;
-    bool duplicateShader(const std::string name);
+    static std::unordered_map <std::string, Shader> loadedShaders;
+
+    static bool duplicateShader(const std::string name);
 };

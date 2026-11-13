@@ -5,7 +5,7 @@
 #include <sstream>
 #include <filesystem>
 
-std::string loadFile(const char* path) {
+std::string loadFile(const std::string& path) {
 
     std::ifstream file(path);
 
@@ -20,7 +20,7 @@ std::string loadFile(const char* path) {
     return ss.str();
 }
 
-std::string loadFilePreprocess(const char* path) {
+std::string loadFilePreprocess(const std::string& path) {
 
     std::string src = loadFile(path);
 
@@ -58,3 +58,17 @@ std::string loadFilePreprocess(const char* path) {
 
     return output.str();
 }
+
+// bool writeFile(const std::string& path, const std::string& content) {
+
+//     std::ofstream file(path);
+
+//     SNOW_ASSERT (
+//         !file.is_open(),
+//         std::string("UNABLE TO WRITE TO THE FILE:\n") + path
+//     )
+
+//     file << content;
+
+//     return file.good();
+// }
