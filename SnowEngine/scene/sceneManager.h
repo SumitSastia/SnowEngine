@@ -6,13 +6,15 @@ class SceneManager {
 
 public:
 
-    SceneManager();
-    ~SceneManager();
+    SceneManager():
+        currentScene(nullptr) {
+    }
 
     void setScene(Scene* nextScene);
 
     void update(const float deltaTime);
     void render();
+    void destroy();
 
     Scene* current() const { return currentScene; }
 

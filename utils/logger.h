@@ -1,3 +1,5 @@
+#pragma once
+
 #include <iostream>
 #include <format>
 
@@ -10,7 +12,7 @@ public:
 
     static bool initialize() {
 
-        logFile.open("../logs/engine.log", std::ios::out | std::ios::app);
+        logFile.open("../logs/engine.log", std::ios::out | std::ios::trunc);
         return logFile.is_open();
     }
 
@@ -26,28 +28,24 @@ public:
     template<typename... Args>
     static void info(std::format_string<Args...> fmt, Args&&... args) {
         
-        // std::cout << "[INFO] " << std::format(fmt, std::forward<Args>(args)...) << '\n';
         writeLog("[INFO] ", std::format(fmt, std::forward<Args>(args)...));
     }
 
     template<typename... Args>
     static void warn(std::format_string<Args...> fmt, Args&&... args) {
 
-        // std::cout << "[WARNING] " << std::format(fmt, std::forward<Args>(args)...) << '\n';
         writeLog("[WARNING] ", std::format(fmt, std::forward<Args>(args)...));
     }
 
     template<typename... Args>
     static void error(std::format_string<Args...> fmt, Args&&... args) {
 
-        // std::cout << "[ERROR] " << std::format(fmt, std::forward<Args>(args)...) << '\n';
         writeLog("[ERROR] ", std::format(fmt, std::forward<Args>(args)...));
     }
 
     template<typename... Args>
     static void abort(std::format_string<Args...> fmt, Args&&... args) {
 
-        // std::cout << "[ERROR] " << std::format(fmt, std::forward<Args>(args)...) << '\n';
         writeLog("[ERROR] ", std::format(fmt, std::forward<Args>(args)...));
 
         Logger::shutdown();

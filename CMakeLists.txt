@@ -6,6 +6,13 @@ set(CMAKE_BUILD_TYPE Debug)
 
 project(${TARGET_NAME})
 
+set(
+    ECS_SRC
+
+    SnowEngine/ecs/entityManager.cpp
+    # SnowEngine/ecs/world.cpp
+)
+
 add_executable(
     ${TARGET_NAME}
 
@@ -21,9 +28,12 @@ add_executable(
     SnowEngine/renderer/shader.cpp
     SnowEngine/renderer/shaderManager.cpp
     SnowEngine/renderer/text.cpp
+    SnowEngine/renderer/meshManager.cpp
     
-    SnowEngine/scene/sceneManager.cpp
+    ${ECS_SRC}
 
+    SnowEngine/scene/sceneManager.cpp
+    
     utils/fileUtils.cpp
 
     scene/scene1.cpp

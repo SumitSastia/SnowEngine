@@ -1,10 +1,23 @@
 #include "scene1.h"
 #include "utils/logger.h"
 
-#include "SnowEngine/core/timer.h"
+#include "SnowEngine/ecs/components/meshComponent.h"
+#include "SnowEngine/ecs/components/transformComponent.h"
 
-Scene1::Scene1() {
+struct Camera {
+    int data;
+};
 
+bool Scene1::initialize() {
+
+    Entity player = world.createEntity();
+
+    world.addComponent<TransformComponent>(player);
+    // world.addComponent<TransformComponent>(player);
+
+    world.removeComponent<MeshComponent>(player);
+
+    return true;
 }
 
 void Scene1::onEnter() {

@@ -9,7 +9,7 @@
 #include <glad/glad.h>
 
 SnowEngine::SnowEngine() {
-
+    
     is_running = true;
 }
 

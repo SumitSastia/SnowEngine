@@ -8,6 +8,8 @@ public:
 
     std::string scene_name = "";
 
+    virtual bool initialize() = 0;
+
     virtual void onEnter() = 0;
     virtual void onExit()  = 0;
 

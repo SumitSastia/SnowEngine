@@ -5,6 +5,8 @@
 
 #include "scene/scene1.h"
 
+#define TESTING true
+
 int main() {
 
     SnowEngine engine;
@@ -48,10 +50,15 @@ int main() {
         );
 
         renderer.endFrame(window.getWindow());
+
+        if (TESTING) engine.stop();
     }
 
-    engine.terminate();
+    sceneManager.destroy();
     TextManager::terminate();
+    engine.terminate();
+
+    std::cout << "Exited Successfully!\n";
 
     return 0;
 }

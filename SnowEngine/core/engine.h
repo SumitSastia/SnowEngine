@@ -15,6 +15,7 @@ public:
     void update(const float dt);
     void terminate();
 
+    void stop() { is_running = false; }
     bool isRunning() const { return is_running; }
 
     Window&   getWindow()   { return window; }

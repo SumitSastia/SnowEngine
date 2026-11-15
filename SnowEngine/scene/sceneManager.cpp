@@ -2,11 +2,7 @@
 
 #include "utils/logger.h"
 
-SceneManager::SceneManager() {
-    currentScene = nullptr;
-}
-
-SceneManager::~SceneManager() {
+void SceneManager::destroy() {
     
     if (currentScene) currentScene->onExit();
 
@@ -25,6 +21,7 @@ void SceneManager::setScene(Scene* nextScene) {
     if (nextScene) {
 
         currentScene = nextScene;
+        currentScene->initialize();
         currentScene->onEnter();
     }
     else {
@@ -37,8 +34,6 @@ void SceneManager::update(const float deltaTime) {
 
     if (currentScene) {
         currentScene->update(deltaTime);
-
-        
     }
 }
 
