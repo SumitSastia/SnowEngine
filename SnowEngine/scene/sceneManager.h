@@ -6,11 +6,10 @@ class SceneManager {
 
 public:
 
-    SceneManager():
-        currentScene(nullptr) {
-    }
+    bool init(ResourceManager* resourceManager);
 
-    void setScene(Scene* nextScene);
+    void allocateScene(Scene* next);
+    void startNextScene();
 
     void update(const float deltaTime);
     void render();
@@ -21,5 +20,7 @@ public:
 private:
 
     Scene* currentScene;
+    Scene* nextScene;
 
+    ResourceManager* resourceContext;
 };

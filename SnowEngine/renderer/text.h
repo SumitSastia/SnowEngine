@@ -9,8 +9,6 @@
 #include <ft2build.h>
 #include FT_FREETYPE_H
 
-#include "renderer.h"
-
 typedef unsigned int GLuint;
 
 struct TextCharacter {
@@ -48,22 +46,20 @@ class TextManager {
 
 public:
 
-    static bool init();
-    static void addFont(const std::string path);
+    bool init();
+    void addFont(const std::string path);
 
-    static void renderText(
-        Renderer&   renderer,
-        std::string text,
-        std::string font,
-        glm::vec3   color,
-        glm::vec2   pos,
-        float       scale
+    void renderText(
+        std::string& text,
+        std::string& font,
+        glm::vec2 pos,
+        float scale
     );
 
-    static void terminate();
+    void destroy();
 
 private:
 
-    static FT_Library ft;
-    static std::unordered_map <std::string, Font> loadedFonts;
+    FT_Library ft;
+    std::unordered_map <std::string, Font> loadedFonts;
 };

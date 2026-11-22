@@ -2,22 +2,40 @@
 
 #include <glad/glad.h>
 
+#include "utils/logger.h"
+
 bool Renderer::init() {
 
-    currBlendState = true;
-    currDepthState = true;
+    currBlendState = false;
+    currDepthState = false;
     currCullState  = false;
+
+    currTriangleFillState = true;
 
     lastBlendState = currBlendState;
     lastDepthState = currDepthState;
     lastCullState  = currCullState;
+
+    lastTriangleFillState = currTriangleFillState;
+
+    this->toggleBlending(true);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
+    this->toggleDepthTest(true);
+    // glDepthFunc();
+
+    Logger::info("BLENDING:         {}", currBlendState? "ENABLED" : "DISABLED");
+    Logger::info("DEPTH_TEST:       {}", currDepthState? "ENABLED" : "DISABLED");
+    Logger::info("BACKFACE_CULLING: {}", currCullState?  "ENABLED" : "DISABLED");
 
     return true;
 }
 
 void Renderer::clear() {
 
-    glClearColor(0.01f, 0.01f, 0.01f, 1.0f);
+
+
+    glClearColor(0.05f, 0.05f, 0.1f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 }
 
@@ -31,55 +49,77 @@ void Renderer::terminate() {
 
 void Renderer::toggleBlending(const bool state) {
 
-    lastBlendState = currBlendState;
-    currBlendState = state;
-    
-    if (state) glEnable(GL_BLEND);
-    else glDisable(GL_BLEND);
+    if (state != currBlendState) {
+
+        lastBlendState = currBlendState;
+        currBlendState = state;
+
+        if (state) glEnable(GL_BLEND);
+        else glDisable(GL_BLEND);
+    }
 }
 
 void Renderer::toggleDepthTest(const bool state) {
 
-    lastDepthState = currDepthState;
-    currDepthState = state;
+    if (state != currDepthState) {
 
-    if (state) glEnable(GL_DEPTH_TEST);
-    else glDisable(GL_DEPTH_TEST);
+        lastDepthState = currDepthState;
+        currDepthState = state;
+
+        if (state) glEnable(GL_DEPTH_TEST);
+        else glDisable(GL_DEPTH_TEST);
+    }
 }
 
 void Renderer::toggleCulling(const bool state) {
 
-    lastCullState = currCullState;
-    currCullState = state;
+    if (state != currCullState) {
+    
+        lastCullState = currCullState;
+        currCullState = state;
+    
+        if (state) glEnable(GL_CULL_FACE);
+        else glDisable(GL_CULL_FACE);
+    }
+}
 
-    if (state) glEnable(GL_CULL_FACE);
-    else glDisable(GL_CULL_FACE);
+void Renderer::toggleTriangleFill(const bool state) {
+
+    if (state != currTriangleFillState) {
+
+        lastTriangleFillState = currTriangleFillState;
+        currTriangleFillState = state;
+
+        if (state) glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+        else glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+    }
 }
 
 void Renderer::resetBlending() {
 
     if (lastBlendState != currBlendState) {
-
-        currBlendState = lastBlendState;
-        toggleBlending(currBlendState);
+        toggleBlending(lastBlendState);
     }
 }
 
 void Renderer::resetDepth() {
 
     if (lastDepthState != currDepthState) {
-
-        currDepthState = lastDepthState;
-        toggleDepthTest(currDepthState);
+        toggleDepthTest(lastDepthState);
     }
 }
 
 void Renderer::resetCulling() {
 
     if (lastCullState != currCullState) {
+        toggleCulling(lastCullState);
+    }
+}
 
-        currCullState = lastCullState;
-        toggleCulling(currCullState);
+void Renderer::resetTriangleFill() {
+
+    if (lastTriangleFillState != currTriangleFillState) {
+        toggleTriangleFill(lastTriangleFillState);
     }
 }
 

@@ -9,5 +9,5 @@ in vec4 lightSpace_vPos;
 
 void main() {
 
-    FragColor = vec4(1.0, 1.0, 0.0, 1.0); // Red-Color
+    FragColor = vec4(1.0, 1.0, 1.0, 1.0); // Red-Color
 }

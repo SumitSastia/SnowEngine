@@ -1,11 +1,10 @@
+#include <iostream>
+
 #include "SnowEngine/core/engine.h"
-#include "SnowEngine/scene/sceneManager.h"
 #include "SnowEngine/renderer/text.h"
 #include "SnowEngine/resources/color.h"
 
-#include "scene/scene1.h"
-
-#define TESTING true
+#define TESTING 0
 
 int main() {
 
@@ -15,14 +14,8 @@ int main() {
     float lastTime  = 0.0f;
     float deltaTime = 0.0f;
 
-    Window&   window   = engine.getWindow();
+    Window& window = engine.getWindow();
     Renderer& renderer = engine.getRenderer();
-
-    SceneManager sceneManager {};
-
-    sceneManager.setScene(
-        new Scene1()
-    );
 
     while (engine.isRunning()) {
 
@@ -34,15 +27,22 @@ int main() {
 
         // Inputs & Update
         engine.update(deltaTime);
-        sceneManager.update(deltaTime);
 
         // Render
         renderer.startFrame();
-        sceneManager.render();
+        engine.render();
 
-        TextManager::renderText(
-            renderer,
-            "SNOWENGINE",
+        // TextManager::renderText(
+        //     renderer,
+        //     "SNOWENGINE",
+        //     "Lato-Bold",
+        //     colors::WHITE,
+        //     glm::vec2(10.0f, 680.0f), 
+        //     0.3f
+        // );
+
+        engine.renderText(
+            "SNOW ENGINE",
             "Lato-Bold",
             colors::WHITE,
             glm::vec2(10.0f, 680.0f), 
@@ -54,8 +54,6 @@ int main() {
         if (TESTING) engine.stop();
     }
 
-    sceneManager.destroy();
-    TextManager::terminate();
     engine.terminate();
 
     std::cout << "Exited Successfully!\n";

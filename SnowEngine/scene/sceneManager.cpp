@@ -2,15 +2,33 @@
 
 #include "utils/logger.h"
 
-void SceneManager::destroy() {
-    
-    if (currentScene) currentScene->onExit();
+bool SceneManager::init(ResourceManager* resourceManager) {
 
-    delete currentScene;
     currentScene = nullptr;
+    nextScene = nullptr;
+
+    resourceContext = resourceManager;
+
+    return true;
 }
 
-void SceneManager::setScene(Scene* nextScene) {
+void SceneManager::allocateScene(Scene* next) {
+
+    if (nextScene) {
+        startNextScene();
+    }
+
+    if (!next) {
+
+        Logger::warn("'nextScene' parameter maybe [nullptr]");
+        Logger::abort("Allocation of undefined nextScene!");
+    }
+
+    nextScene = next;
+    nextScene->initialize(*resourceContext);
+}
+
+void SceneManager::startNextScene() {
 
     if (currentScene) {
         currentScene->onExit();
@@ -21,7 +39,6 @@ void SceneManager::setScene(Scene* nextScene) {
     if (nextScene) {
 
         currentScene = nextScene;
-        currentScene->initialize();
         currentScene->onEnter();
     }
     else {
@@ -40,6 +57,14 @@ void SceneManager::update(const float deltaTime) {
 void SceneManager::render() {
 
     if (currentScene) {
-        currentScene->render();
+        currentScene->render(*resourceContext);
     }
+}
+
+void SceneManager::destroy() {
+    
+    if (currentScene) currentScene->onExit();
+
+    delete currentScene;
+    currentScene = nullptr;
 }

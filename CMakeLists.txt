@@ -23,12 +23,18 @@ add_executable(
     SnowEngine/core/input.cpp
     SnowEngine/core/window.cpp
     SnowEngine/core/timer.cpp
+    SnowEngine/core/camera.cpp
 
     SnowEngine/renderer/renderer.cpp
     SnowEngine/renderer/shader.cpp
-    SnowEngine/renderer/shaderManager.cpp
     SnowEngine/renderer/text.cpp
-    SnowEngine/renderer/meshManager.cpp
+    SnowEngine/renderer/meshGPU.cpp
+    
+    SnowEngine/renderer/buffers/cameraBuffer.cpp
+
+    SnowEngine/resources/meshManager.cpp
+    SnowEngine/resources/shaderManager.cpp
+    SnowEngine/resources/resource.cpp
     
     ${ECS_SRC}
 

@@ -3,17 +3,14 @@
 #include <cstdint>
 #include <glad/glad.h>
 
-class MeshGPU {
-
-public:
-
-    void draw();
-
-private:
+struct MeshGPU {
 
     GLuint VAO;
     GLuint VBO;
     GLuint EBO;
 
-    uint32_t indices;
+    uint32_t indicesCount;
+    
+    void draw() const;
+    void destroy();
 };

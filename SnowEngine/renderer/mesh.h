@@ -3,45 +3,65 @@
 #include <vector>
 #include <glm/glm.hpp>
 
-struct Vertex {
+struct Vertex2D {
+
+    glm::vec2 position;
+    glm::vec2 textureCords;
+
+    Vertex2D(
+        const glm::vec2 position     = glm::vec2(0.0f),
+        const glm::vec2 textureCords = glm::vec2(0.0f)
+    ):
+        position(position),
+        textureCords(textureCords) {
+    }
+};
+
+struct Vertex3D {
 
     glm::vec3 position;
     glm::vec3 normal;
     glm::vec2 textureCords;
 
-    Vertex(
+    Vertex3D(
         const glm::vec3& position     = glm::vec3(0.0f),
         const glm::vec3& normal       = glm::vec3(0.0f),
         const glm::vec2& textureCords = glm::vec3(0.0f)
-    ) :
+    ):
         position(position),
         normal(normal),
         textureCords(textureCords) {
     }
 };
 
-struct Vertex_n {
+// struct Vertex_n {
 
-    glm::vec3 position;
-    glm::vec3 normal;
-    glm::vec3 bitangent;
-    glm::vec2 textureCords;
+//     glm::vec3 position;
+//     glm::vec3 normal;
+//     glm::vec3 bitangent;
+//     glm::vec2 textureCords;
 
-    Vertex_n(
-        const glm::vec3& position     = glm::vec3(0.0f),
-        const glm::vec3& normal       = glm::vec3(0.0f),
-        const glm::vec3& bitangent    = glm::vec3(0.0f),
-        const glm::vec2& textureCords = glm::vec3(0.0f)
-    ) :
-        position(position),
-        normal(normal),
-        bitangent(bitangent),
-        textureCords(textureCords) {
-    }
+//     Vertex_n(
+//         const glm::vec3& position     = glm::vec3(0.0f),
+//         const glm::vec3& normal       = glm::vec3(0.0f),
+//         const glm::vec3& bitangent    = glm::vec3(0.0f),
+//         const glm::vec2& textureCords = glm::vec2(0.0f)
+//     ):
+//         position(position),
+//         normal(normal),
+//         bitangent(bitangent),
+//         textureCords(textureCords) {
+//     }
+// };
+
+struct Mesh2D {
+
+    std::vector <Vertex2D> vertices;
+    std::vector <uint32_t> indices;
 };
 
-struct Mesh {
+struct Mesh3D {
 
-    std::vector <Vertex> vertices;
+    std::vector <Vertex3D> vertices;
     std::vector <uint32_t> indices;
 };

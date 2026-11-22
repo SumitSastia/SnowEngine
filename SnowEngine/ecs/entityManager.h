@@ -1,8 +1,10 @@
 #pragma once
 
-#include <vector>
-
 #include "entity.h"
+#include "component.h"
+
+#include <vector>
+#include <unordered_map>
 
 class EntityManager {
 
@@ -15,4 +17,6 @@ private:
 
     uint32_t lastEntity = 0U;
     std::vector <Entity> entities;
+
+    std::unordered_map <uint32_t, ComponentSignature> signatures;
 };

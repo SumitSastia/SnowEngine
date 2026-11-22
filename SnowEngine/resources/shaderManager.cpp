@@ -1,6 +1,7 @@
 #include "shaderManager.h"
 
 #include <glad/glad.h>
+#include <glm/gtc/matrix_transform.hpp>
 
 #include "utils/assert.h"
 #include "utils/logger.h"
@@ -8,6 +9,8 @@
 
 #include <vector>
 #include <utility>
+
+#include "SnowEngine/core/window.h"
 
 struct DefaultShaders {
 
@@ -66,6 +69,7 @@ const std::vector <DefaultShaders> default_shaders = {
 
     // 3D Shaders
 
+    { "test3D",   "ecs/generic3d.vert", "ecs/test.frag" },
     { "light3D",  "lights/ecs.vert",    "lights/light.frag" },
     { "albedo3D", "ecs/generic3d.vert", "ecs/albedo.frag" },
     
@@ -176,7 +180,7 @@ const std::vector <DefaultComputeShaders> default_shaders_comp = {
 
 // --------------------------------------------------------------------------------------------- //
 
-std::unordered_map <std::string, Shader> ShaderManager::loadedShaders {};
+// std::unordered_map <std::string, Shader> ShaderManager::loadedShaders {};
 
 // --------------------------------------------------------------------------------------------- //
 
@@ -210,6 +214,14 @@ bool ShaderManager::initShaders() {
             basePath + shader.compPath
         );
     }
+
+    // Uniform Objects //
+
+    const Shader& shader = ShaderManager::get("text");
+    const glm::mat4 projection = glm::ortho(0.0f, (float)WINDOW_W, 0.0f, (float)WINDOW_H);
+
+    shader.use();
+    shader.setMat4("projection", projection);
 
     return true;
 }
@@ -323,7 +335,8 @@ bool ShaderManager::loadString(
 
     Shader shader;
     shader.attachShader(computeShader);
-    shader.linkShaderProgram();
+    
+    if (!shader.linkShaderProgram()) return false;
 
     loadedShaders.insert({name, shader});
 
@@ -374,7 +387,7 @@ bool ShaderManager::loadString(
     shader.attachShader(vertexShader);
     shader.attachShader(fragmentShader);
 
-    shader.linkShaderProgram();
+    if (!shader.linkShaderProgram()) return false;
 
     loadedShaders.insert({name, shader});
 
@@ -438,7 +451,7 @@ bool ShaderManager::loadString(
     shader.attachShader(geometryShader);
     shader.attachShader(fragmentShader);
 
-    shader.linkShaderProgram();
+    if (!shader.linkShaderProgram()) return false;
 
     glDeleteShader(vertexShader);
     glDeleteShader(geometryShader);

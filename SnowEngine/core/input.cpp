@@ -1,15 +1,20 @@
 #include "input.h"
 
-float Input::cursor_dx = 0.0f;
-float Input::cursor_dy = 0.0f;
+double Input::cursor_dx = 0.0;
+double Input::cursor_dy = 0.0;
 
-float Input::scroll_offset = 0.0f;
+double Input::scroll_offset = 0.0;
+
+GLFWwindow* Input::windowContext = nullptr;
 
 bool Input::init(GLFWwindow* window) {
+
+    windowContext = window;
 
     glfwSetKeyCallback(window, key_callback);
     glfwSetScrollCallback(window, scroll_callback);
     glfwSetMouseButtonCallback(window, mouseButton_callback);
+    glfwSetCursorPosCallback(window, cursorPos_callback);
 
     return true;
 }
@@ -18,6 +23,16 @@ void Input::update() {
 
     prev_key   = curr_key;
     prev_click = curr_click;
+
+    cursor_dx = 0.0;
+    cursor_dy = 0.0;
+}
+
+void Input::hideCursor(const bool hide) {
+
+    hide?
+        glfwSetInputMode(windowContext, GLFW_CURSOR, GLFW_CURSOR_DISABLED):
+        glfwSetInputMode(windowContext, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
 }
 
 void Input::key_callback(GLFWwindow* window, int key, int scancode, int action, int mods) {
@@ -39,35 +54,14 @@ void Input::mouseButton_callback(GLFWwindow* window, int button, int action, int
 }
 
 void Input::scroll_callback(GLFWwindow* window, double offset_x, double offset_y) {
-    scroll_offset = static_cast<float>(offset_y);
+    
+    scroll_offset = offset_y;
 }
 
-void Input::track_mouse(GLFWwindow* window) {
-
-    static bool mouse_click_hold = false;
-
-    if (glfwGetMouseButton(window, GLFW_MOUSE_BUTTON_LEFT) == GLFW_RELEASE) {
-
-        cursor_dx = 0.0f;
-        cursor_dy = 0.0f;
-        mouse_click_hold = false;
-        return;
-    }
-
-    double pos_x;
-    double pos_y;
-
-    glfwGetCursorPos(window, &pos_x, &pos_y);
+void Input::cursorPos_callback(GLFWwindow* window, double pos_x, double pos_y) {
 
     static double prev_x = pos_x;
     static double prev_y = pos_y;
-
-    if (!mouse_click_hold) {
-        
-        prev_x = pos_x;
-        prev_y = pos_y;
-        mouse_click_hold = true;
-    }
 
     cursor_dx = pos_x - prev_x;
     cursor_dy = pos_y - prev_y;

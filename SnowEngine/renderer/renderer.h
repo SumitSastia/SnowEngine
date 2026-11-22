@@ -17,9 +17,13 @@ public:
     void toggleDepthTest(const bool state);
     void toggleCulling(const bool state);
 
+    void toggleTriangleFill(const bool state);
+
     void resetBlending();
     void resetDepth();
     void resetCulling();
+
+    void resetTriangleFill();
 
     void invertCullFace() {}
 
@@ -31,10 +35,16 @@ public:
 private:
 
     bool currBlendState;
-    bool currDepthState;
-    bool currCullState;
-
     bool lastBlendState;
+
+    bool currDepthState;
     bool lastDepthState;
+
+    bool currCullState;
     bool lastCullState;
+
+    bool currTriangleFillState;
+    bool lastTriangleFillState;
+
+
 };

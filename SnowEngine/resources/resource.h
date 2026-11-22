@@ -1,9 +1,15 @@
 #pragma once
 
+#include "meshManager.h"
+#include "shaderManager.h"
+
 class ResourceManager {
 
 public:
 
-private:
+    MeshManager meshManager;
+    ShaderManager shaderManager;
 
+    bool initialize();
+    void destroy();
 };

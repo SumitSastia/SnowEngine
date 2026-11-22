@@ -3,31 +3,31 @@
 #include <string>
 #include <unordered_map>
 
-#include "shader.h"
+#include "SnowEngine/renderer/shader.h"
 
 class ShaderManager {
 
 public:
 
-    static bool initShaders();
-    static void terminate();
+    bool initShaders();
+    void terminate();
 
-    static const Shader& get(const std::string name);
+    const Shader& get(const std::string name);
 
     //-------------------------------------------------//
 
-    static const Shader& load(
+    const Shader& load(
         const std::string name,
         const std::string& compPath
     );
 
-    static const Shader& load(
+    const Shader& load(
         const std::string name,
         const std::string& vertPath,
         const std::string& fragPath
     );
 
-    static const Shader& load(
+    const Shader& load(
         const std::string name,
         const std::string& vertPath,
         const std::string& geomPath,
@@ -36,18 +36,18 @@ public:
 
     //-------------------------------------------------//
 
-    static bool loadString(
+    bool loadString(
         const std::string  name,
         const std::string& compSrc
     );
 
-    static bool loadString(
+    bool loadString(
         const std::string  name,
         const std::string& vertSrc,
         const std::string& fragSrc
     );
 
-    static bool loadString(
+    bool loadString(
         const std::string  name,
         const std::string& vertSrc,
         const std::string& geomSrc,
@@ -56,7 +56,7 @@ public:
 
 private:
 
-    static std::unordered_map <std::string, Shader> loadedShaders;
+    std::unordered_map <std::string, Shader> loadedShaders;
 
-    static bool duplicateShader(const std::string name);
+    bool duplicateShader(const std::string name);
 };

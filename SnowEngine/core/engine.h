@@ -2,8 +2,15 @@
 
 #include "SnowEngine/core/window.h"
 #include "SnowEngine/core/timer.h"
+#include "SnowEngine/core/camera.h"
 
 #include "SnowEngine/renderer/renderer.h"
+#include "SnowEngine/resources/resource.h"
+#include "SnowEngine/renderer/text.h"
+
+#include "SnowEngine/scene/sceneManager.h"
+
+#include "SnowEngine/renderer/buffers/cameraBuffer.h"
 
 class SnowEngine {
 
@@ -13,6 +20,7 @@ public:
 
     bool init();
     void update(const float dt);
+    void render();
     void terminate();
 
     void stop() { is_running = false; }
@@ -21,12 +29,33 @@ public:
     Window&   getWindow()   { return window; }
     Renderer& getRenderer() { return renderer; }
 
+    MeshManager&   meshManager()   { return resourceManager.meshManager; }
+    ShaderManager& shaderManager() { return resourceManager.shaderManager; }
+
+    //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~//
+
+    void renderText(
+        std::string text,
+        std::string font,
+        glm::vec3   color,
+        glm::vec2   pos,
+        float       scale
+    );
+
 private:
 
-    Window   window;
+    Window window;
     Renderer renderer;
-
+    
     Timer globalTimer;
+    Camera mainCamera;
+
+    CameraUBO cameraUBO;
+
+    ResourceManager resourceManager;
+    SceneManager sceneManager;
+
+    TextManager textManager;
 
     bool is_running;
 };

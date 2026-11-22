@@ -1,29 +1,20 @@
 #include "text.h"
 #include "utils/logger.h"
 
-// #include <sstream>
 #include <vector>
 
 #include <glad/glad.h>
 #include <glm/gtc/matrix_transform.hpp>
 
 #include "SnowEngine/core/window.h"
-#include "SnowEngine/renderer/shaderManager.h"
-
-// std::string Text::floatToString(const float value) {
-
-//     std::stringstream ss;
-//     ss << std::fixed << std::setprecision(1) << value;
-
-//     return ss.str();
-// }
+#include "SnowEngine/resources/shaderManager.h"
 
 std::vector <std::string> defaultFonts = {
     "Lato-Bold.ttf"
 };
 
-FT_Library TextManager::ft {};
-std::unordered_map <std::string, Font> TextManager::loadedFonts {};
+// FT_Library TextManager::ft {};
+// std::unordered_map <std::string, Font> TextManager::loadedFonts {};
 
 // --------------------------------------------------------------------------------------------- //
 
@@ -82,12 +73,12 @@ Font::Font(FT_Library ft, const std::string path) {
         Characters.insert(std::pair<char, TextCharacter>(c, character));
     }
 
-    const Shader& shader = ShaderManager::get("text");
+    // const Shader& shader = ShaderManager::get("text");
 
-    glm::mat4 projection = glm::ortho(0.0f, (float)WINDOW_W, 0.0f, (float)WINDOW_H);
+    // glm::mat4 projection = glm::ortho(0.0f, (float)WINDOW_W, 0.0f, (float)WINDOW_H);
 
-    shader.use();
-    shader.setMat4("projection", projection);
+    // shader.use();
+    // shader.setMat4("projection", projection);
 
     glGenVertexArrays(1, &VAO);
     glGenBuffers(1, &VBO);
@@ -153,25 +144,16 @@ void TextManager::addFont(const std::string path) {
 }
 
 void TextManager::renderText(
-    Renderer&   renderer,
-    std::string text,
-    std::string font,
-    glm::vec3   color,
-    glm::vec2   pos,
-    float       scale
+    std::string& text,
+    std::string& font,
+    glm::vec2 pos,
+    float scale
 ) {
     if (!loadedFonts.contains(font)) {
         Logger::abort("UNKNOWN FONT: {}", font);
     }
 
     Font& selectedFont = loadedFonts.at(font);
-
-    renderer.toggleBlending(true);
-
-    const Shader& shader = ShaderManager::get("text");
-
-    shader.use();
-    shader.setVec3("textColor", color);
 
     selectedFont.bindVAO();
     glActiveTexture(GL_TEXTURE0);
@@ -213,11 +195,9 @@ void TextManager::renderText(
 
     glBindVertexArray(0);
     glBindTexture(GL_TEXTURE_2D, 0);
-
-    renderer.resetBlending();
 }
 
-void TextManager::terminate() {
+void TextManager::destroy() {
 
     for (auto& fonts: loadedFonts) {
         fonts.second.destroy();

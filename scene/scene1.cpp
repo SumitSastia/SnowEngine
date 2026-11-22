@@ -4,18 +4,16 @@
 #include "SnowEngine/ecs/components/meshComponent.h"
 #include "SnowEngine/ecs/components/transformComponent.h"
 
-struct Camera {
-    int data;
-};
+bool Scene1::initialize(ResourceManager& resourceManager) {
 
-bool Scene1::initialize() {
+    box = world.createEntity();
 
-    Entity player = world.createEntity();
+    TransformComponent& transform = world.addComponent<TransformComponent>(box);
+    MeshComponent& mesh = world.addComponent<MeshComponent>(box);
 
-    world.addComponent<TransformComponent>(player);
-    // world.addComponent<TransformComponent>(player);
-
-    world.removeComponent<MeshComponent>(player);
+    mesh.meshIDs.push_back(
+        resourceManager.meshManager.getCube()
+    );
 
     return true;
 }
@@ -33,8 +31,14 @@ void Scene1::update(const float deltaTime) {
     // Logger::info("Updating...");
 }
 
-void Scene1::render() {
+void Scene1::render(ResourceManager& resourceManager) {
     
     // Logger::info("Rendering...");
     // Time::delay(1.0f);
+
+    const auto& mesh = world.getComponent<MeshComponent>(box);
+
+    for (const auto meshID: mesh.meshIDs) {
+        resourceManager.meshManager.drawMesh(meshID);
+    }
 }

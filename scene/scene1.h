@@ -7,15 +7,18 @@ class Scene1 : public Scene {
 
 public:
 
-    bool initialize() override;
+    bool initialize(ResourceManager& resourceManager) override;
 
     void onEnter() override;
     void onExit() override;
 
     void update(const float deltaTime) override;
-    void render() override;
+    void render(ResourceManager& resourceManager) override;
 
 private:
 
     World world;
+    Entity box;
+
+    // ResourceManager* resourceContext;
 };

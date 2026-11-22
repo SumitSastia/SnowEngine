@@ -25,7 +25,6 @@ public:
 
 private:
 
-    std::unordered_map <uint32_t, ComponentSignature> signatures;
     std::unordered_map <std::type_index, std::unique_ptr<IComponentPool>> componentPools;
 
     template <typename T>
