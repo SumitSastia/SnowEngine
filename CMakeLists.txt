@@ -34,6 +34,7 @@ add_executable(
 
     SnowEngine/resources/meshManager.cpp
     SnowEngine/resources/shaderManager.cpp
+    SnowEngine/resources/materialManager.cpp
     SnowEngine/resources/resource.cpp
     
     ${ECS_SRC}

@@ -25,6 +25,14 @@ public:
 
     bool has(const Entity entity) const;
 
+    const std::vector<T>& getComponents() const {
+        return components;
+    }
+
+    const std::vector<Entity>& getEntities() const {
+        return entities;
+    }
+
 private:
 
     std::vector <T> components;
@@ -43,7 +51,6 @@ T& ComponentPool<T>::add(const Entity entity) {
         sparse.resize(index + 1, 0);
     }
 
-    // WHAT ABOUT MULTIPLE MESH COMPONENTS???
     if (sparse[index] != 0) {
         Logger::abort("Entity {} already has {}!", index, getTypeName<T>());
     }

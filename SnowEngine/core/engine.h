@@ -5,12 +5,16 @@
 #include "SnowEngine/core/camera.h"
 
 #include "SnowEngine/renderer/renderer.h"
-#include "SnowEngine/resources/resource.h"
 #include "SnowEngine/renderer/text.h"
+
+#include "SnowEngine/resources/resource.h"
+#include "SnowEngine/resources/materialManager.h"
 
 #include "SnowEngine/scene/sceneManager.h"
 
 #include "SnowEngine/renderer/buffers/cameraBuffer.h"
+
+// #include "SnowEngine/core/context.h"
 
 class SnowEngine {
 

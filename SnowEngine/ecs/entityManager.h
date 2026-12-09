@@ -13,6 +13,8 @@ public:
     Entity& createEntity();
     void destroyEntity(Entity entity);
 
+    uint32_t totalEntites() const { return lastEntity; }
+
 private:
 
     uint32_t lastEntity = 0U;

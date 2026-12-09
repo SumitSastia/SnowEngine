@@ -1,6 +1,7 @@
 #include "resource.h"
 
 #include "utils/logger.h"
+#include "SnowEngine/ecs/systems/loadDefaults.h"
 
 bool ResourceManager::initialize() {
 
@@ -16,6 +17,14 @@ bool ResourceManager::initialize() {
         return false;
     }
 
+    if (!materialManager.initialize()) {
+
+        Logger::abort("FAILED TO INITIALIZE MATERIAL-MANAGER!");
+        return false;
+    }
+
+    loadDefaultMaterials(*this);
+
     return true;
 }
 
@@ -23,4 +32,5 @@ void ResourceManager::destroy() {
 
     shaderManager.terminate();
     meshManager.terminate();
+    materialManager.terminate();
 }

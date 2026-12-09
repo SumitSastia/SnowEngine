@@ -2,12 +2,12 @@
 
 #include "utils/logger.h"
 
-bool SceneManager::init(ResourceManager* resourceManager) {
+bool SceneManager::init(EngineContext* context) {
 
     currentScene = nullptr;
     nextScene = nullptr;
 
-    resourceContext = resourceManager;
+    this->context = context;
 
     return true;
 }
@@ -25,7 +25,7 @@ void SceneManager::allocateScene(Scene* next) {
     }
 
     nextScene = next;
-    nextScene->initialize(*resourceContext);
+    nextScene->initialize(context);
 }
 
 void SceneManager::startNextScene() {
@@ -57,7 +57,7 @@ void SceneManager::update(const float deltaTime) {
 void SceneManager::render() {
 
     if (currentScene) {
-        currentScene->render(*resourceContext);
+        currentScene->render();
     }
 }
 

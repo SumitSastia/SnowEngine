@@ -17,6 +17,8 @@ public:
     
     void drawMesh(const uint32_t meshID) const;
 
+    const MeshGPU& getMesh(const uint32_t meshID) const;
+
     uint32_t getQuad() { return quad_meshID; }
     uint32_t getCube() { return cube_meshID; }
 

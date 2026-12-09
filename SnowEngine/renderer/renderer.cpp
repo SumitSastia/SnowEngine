@@ -33,8 +33,6 @@ bool Renderer::init() {
 
 void Renderer::clear() {
 
-
-
     glClearColor(0.05f, 0.05f, 0.1f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 }
@@ -133,4 +131,11 @@ void Renderer::endFrame(GLFWwindow* window) {
 
 void Renderer::setViewport(unsigned int width, unsigned int height) const {
     glViewport(0, 0, width, height);
+}
+
+//~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~//
+
+void Renderer::drawMesh(const MeshGPU& mesh, const glm::mat4& model) {
+
+    mesh.draw();
 }

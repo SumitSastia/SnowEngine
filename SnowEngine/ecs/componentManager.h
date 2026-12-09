@@ -23,6 +23,9 @@ public:
     template <typename T>
     bool hasComponent(const Entity entity) const;
 
+    template <typename T>
+    const ComponentPool<T>& getPool() const;
+
 private:
 
     std::unordered_map <std::type_index, std::unique_ptr<IComponentPool>> componentPools;
@@ -32,6 +35,20 @@ private:
 };
 
 // --------------------------------------------------------------------------------------------- //
+
+template <typename T>
+const ComponentPool<T>& ComponentManager::getPool() const {
+
+    const std::type_index typeID = typeid(T);
+
+    auto it = componentPools.find(typeID);
+
+    if (it == componentPools.end()) {
+        Logger::abort("MISSING: {} Pool does not Exist!", getTypeName<T>());
+    }
+
+    return *static_cast<ComponentPool<T>*>(it->second.get());
+}
 
 template <typename T>
 ComponentPool<T>& ComponentManager::getPool() {

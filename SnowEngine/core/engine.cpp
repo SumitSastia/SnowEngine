@@ -4,8 +4,7 @@
 #include "utils/logger.h"
 #include "scene/scene1.h"
 
-SnowEngine::SnowEngine() {
-    
+SnowEngine::SnowEngine() {  
     is_running = true;
 }
 
@@ -21,35 +20,29 @@ bool SnowEngine::init() {
         Logger::abort("FAILED TO INITIALIZE WINDOW!");
     }
     
-    if (!renderer.init()) {
-        Logger::abort("FAILED TO INITIALIZE RENDERER!");
-    }
-    
     if (!Input::init(window.getWindow())) {
         Logger::abort("FAILED TO INITIALIZE INPUT-SYSTEM!");
     }
-    
-    // if (!ShaderManager::initShaders()) {
-        
-    //     Logger::abort("FAILED TO INITIALIZE SHADER-MANAGER!");
-    //     return false;
-    // }
 
     if (!textManager.init()) {
         Logger::abort("FAILED TO INITIALIZE TEXT-MANAGER!");
     }
 
-    // if (!meshManager.initialize()) {
-
-    //     Logger::abort("FAILED TO INITIALIZE MESH-MANAGER!");
-    //     return false;
-    // }
-
     if (!resourceManager.initialize()) {
         Logger::abort("FAILED TO INITIALIZE RESOURCE-MANAGER!");
     }
 
-    if (!sceneManager.init(&resourceManager)) {
+    if (!renderer.init()) {
+        Logger::abort("FAILED TO INITIALIZE RENDERER!");
+    }
+
+    static EngineContext mainContext {
+
+        renderer,
+        resourceManager
+    };
+
+    if (!sceneManager.init(&mainContext)) {
         Logger::abort("FAILED TO INITIALIZE SCENE-MANAGER!");
     }
     
@@ -97,6 +90,7 @@ void SnowEngine::render() {
 void SnowEngine::terminate() {
 
     sceneManager.destroy();
+    
     resourceManager.destroy();
     textManager.destroy();
 

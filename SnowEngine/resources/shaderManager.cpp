@@ -186,7 +186,7 @@ const std::vector <DefaultComputeShaders> default_shaders_comp = {
 
 bool ShaderManager::initShaders() {
 
-    std::string basePath = "../shaders/";
+    const std::string basePath = "../shaders/";
 
     for (const auto& shader: default_shaders) {
 
@@ -228,9 +228,9 @@ bool ShaderManager::initShaders() {
 
 bool ShaderManager::duplicateShader(const std::string name) {
 
-    auto it = loadedShaders.find(name);
+    auto it = references.find(name);
 
-    if (it != loadedShaders.end()) {
+    if (it != references.end()) {
 
         Logger::warn("'{}' SHADER ALREADY LOADED!\nLATEST-SHADER DISREGARDED", name);
         return true;
@@ -239,17 +239,43 @@ bool ShaderManager::duplicateShader(const std::string name) {
     return false;
 }
 
-const Shader& ShaderManager::get(const std::string name) {
-    
-    auto it = loadedShaders.find(name);
+uint32_t ShaderManager::getID(const std::string name) const {
 
-    if (it == loadedShaders.end()) {
+    auto it = references.find(name);
+
+    if (it == references.end()) {
 
         Logger::abort("Unknown shader: '{}'", name);
         std::unreachable();
     }
 
     return it->second;
+}
+
+const Shader& ShaderManager::get(const std::string name) const {
+    
+    auto it = references.find(name);
+
+    if (it == references.end()) {
+
+        Logger::abort("Unknown shader: '{}'", name);
+        std::unreachable();
+    }
+
+    return loadedShaders.at(it->second);
+}
+
+const Shader& ShaderManager::get(const uint32_t shaderID) const {
+    
+    auto it = loadedShaders.find(shaderID);
+
+    if (it == loadedShaders.end()) {
+
+        Logger::abort("Unknown shader with ID: '{}'", shaderID);
+        std::unreachable();
+    }
+
+    return loadedShaders.at(shaderID);
 }
 
 void ShaderManager::terminate() {
@@ -274,7 +300,7 @@ const Shader& ShaderManager::load(
         std::string("ERROR::INVALID CODE INSIDE THE COMPUTE SHADER!\n") + compPath
     )
 
-    return loadedShaders.at(name);
+    return loadedShaders.at(references.at(name));
 }
 
 const Shader& ShaderManager::load(
@@ -289,7 +315,7 @@ const Shader& ShaderManager::load(
         std::string("ERROR::INVALID CODE INSIDE THE SHADER PIPELINE!\n") + vertPath + '\n' + fragPath
     )
 
-    return loadedShaders.at(name);
+    return loadedShaders.at(references.at(name));
 }
 
 const Shader& ShaderManager::load(
@@ -305,7 +331,7 @@ const Shader& ShaderManager::load(
         std::string("ERROR::INVALID CODE INSIDE THE SHADER PIPELINE!\n") + vertPath + '\n' + geomPath + '\n' + fragPath
     )
 
-    return loadedShaders.at(name);
+    return loadedShaders.at(references.at(name));
 }
 
 bool ShaderManager::loadString(
@@ -338,7 +364,10 @@ bool ShaderManager::loadString(
     
     if (!shader.linkShaderProgram()) return false;
 
-    loadedShaders.insert({name, shader});
+    const uint32_t shaderID = getNextID();
+
+    loadedShaders.insert({shaderID, shader});
+    references.insert({name, shaderID});
 
     return true;
 }
@@ -389,7 +418,10 @@ bool ShaderManager::loadString(
 
     if (!shader.linkShaderProgram()) return false;
 
-    loadedShaders.insert({name, shader});
+    const uint32_t shaderID = getNextID();
+
+    loadedShaders.insert({shaderID, shader});
+    references.insert({name, shaderID});
 
     return true;
 }
@@ -457,7 +489,10 @@ bool ShaderManager::loadString(
     glDeleteShader(geometryShader);
     glDeleteShader(fragmentShader);
 
-    loadedShaders.insert({name, shader});
+    const uint32_t shaderID = getNextID();
+
+    loadedShaders.insert({shaderID, shader});
+    references.insert({name, shaderID});
 
     return true;
 }

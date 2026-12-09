@@ -3,6 +3,10 @@
 #define GLFW_INCLUDE_NONE
 #include <GLFW/glfw3.h>
 
+#include <glm/glm.hpp>
+
+#include "meshGPU.h"
+
 class Renderer {
 
 public:
@@ -32,6 +36,10 @@ public:
 
     void setViewport(unsigned int width, unsigned int height) const;
 
+    //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~//
+
+    void drawMesh(const MeshGPU& mesh, const glm::mat4& model);
+
 private:
 
     bool currBlendState;
@@ -45,6 +53,4 @@ private:
 
     bool currTriangleFillState;
     bool lastTriangleFillState;
-
-
 };

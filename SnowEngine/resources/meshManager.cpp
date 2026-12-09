@@ -167,3 +167,14 @@ void MeshManager::drawMesh(const uint32_t meshID) const {
 
     it->second.draw();
 }
+
+const MeshGPU& MeshManager::getMesh(const uint32_t meshID) const {
+    
+    const auto it = gpuMeshes.find(meshID);
+
+    if (it == gpuMeshes.end()) {
+        Logger::abort("MISSING: Mesh ID {} does not exists!", meshID);
+    }
+
+    return it->second;
+}

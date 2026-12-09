@@ -37,8 +37,13 @@ public:
         return componentManager.hasComponent<T>(entity);
     }
 
+    //-------------------------------------------------//
+
+    const EntityManager&    getEntityManager()    const { return entityManager; }
+    const ComponentManager& getComponentManager() const { return componentManager; }
+
 private:
 
-    EntityManager entityManager;
+    EntityManager    entityManager;
     ComponentManager componentManager;
 };

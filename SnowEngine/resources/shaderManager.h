@@ -12,7 +12,10 @@ public:
     bool initShaders();
     void terminate();
 
-    const Shader& get(const std::string name);
+    uint32_t getID(const std::string name) const;
+
+    const Shader& get(const std::string name) const;
+    const Shader& get(const uint32_t shaderID) const;
 
     //-------------------------------------------------//
 
@@ -56,7 +59,12 @@ public:
 
 private:
 
-    std::unordered_map <std::string, Shader> loadedShaders;
+    uint32_t lastShaderID = 0U;
+
+    std::unordered_map <uint32_t, Shader> loadedShaders;
+    std::unordered_map <std::string, uint32_t> references;
 
     bool duplicateShader(const std::string name);
+
+    const uint32_t getNextID() { return lastShaderID++; }
 };

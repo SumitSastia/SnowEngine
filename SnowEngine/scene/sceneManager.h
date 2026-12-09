@@ -1,12 +1,13 @@
 #pragma once
 
 #include "scene.h"
+#include "SnowEngine/core/context.h"
 
 class SceneManager {
 
 public:
 
-    bool init(ResourceManager* resourceManager);
+    bool init(EngineContext* context);
 
     void allocateScene(Scene* next);
     void startNextScene();
@@ -19,8 +20,8 @@ public:
 
 private:
 
+    EngineContext* context;
+
     Scene* currentScene;
     Scene* nextScene;
-
-    ResourceManager* resourceContext;
 };
