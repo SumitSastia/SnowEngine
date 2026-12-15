@@ -39,6 +39,9 @@ public:
 
     //-------------------------------------------------//
 
+    EntityManager&    getEntityManager()    { return entityManager; }
+    ComponentManager& getComponentManager() { return componentManager; }
+
     const EntityManager&    getEntityManager()    const { return entityManager; }
     const ComponentManager& getComponentManager() const { return componentManager; }
 

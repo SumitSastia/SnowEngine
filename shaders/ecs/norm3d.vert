@@ -30,14 +30,14 @@ void main(){
     vPos      = vec3(model * vec4(aPos, 1.0));
     vTexCords = aTexCords;
 
-    lightSpace_vPos = lightSpaceMatrix * vec4(vPos, 1.0);
+    // lightSpace_vPos = lightSpaceMatrix * vec4(vPos, 1.0);
 
     vec3 N = normalize(normalMatrix * aNormal);
-    vec3 T = normalize(normalMatrix * aTangent);
+    vec3 T = normalize(mat3(model) * aTangent);
     
     T = normalize(T - dot(T,N) * N);
 
-    vec3 B = cross(N,T);
+    vec3 B = normalize(cross(N,T));
     
     TBN = mat3(T,B,N);
 }

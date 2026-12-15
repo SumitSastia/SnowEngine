@@ -2,6 +2,13 @@
 
 #include <glad/glad.h>
 
+MeshGPU::MeshGPU() {
+
+    glGenBuffers(1, &VBO);
+    glGenBuffers(1, &EBO);
+    glGenVertexArrays(1, &VAO);
+}
+
 void MeshGPU::draw() const {
 
     glBindVertexArray(VAO);
@@ -9,7 +16,7 @@ void MeshGPU::draw() const {
     glBindVertexArray(0);
 }
 
-void MeshGPU::destroy() {
+MeshGPU::~MeshGPU() {
 
     glDeleteBuffers(1, &VBO);
     glDeleteBuffers(1, &EBO);

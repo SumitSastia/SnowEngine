@@ -4,37 +4,18 @@
 #include "utils/logger.h"
 #include "scene/scene1.h"
 
-SnowEngine::SnowEngine() {  
+#include "SnowEngine/resources/color.h"
+
+SnowEngine::SnowEngine() {
+
     is_running = true;
+    
+    if (!Input::init(window)) {
+        Logger::abort("FAILED TO INITIALIZE INPUT-SYSTEM!");
+    }
 }
 
 bool SnowEngine::init() {
-
-    if (!Logger::initialize()) {
-
-        std::cerr << "FAILED TO INITIALIZE LOGGER!\n";
-        std::abort();
-    }
-
-    if (!window.init()) {
-        Logger::abort("FAILED TO INITIALIZE WINDOW!");
-    }
-    
-    if (!Input::init(window.getWindow())) {
-        Logger::abort("FAILED TO INITIALIZE INPUT-SYSTEM!");
-    }
-
-    if (!textManager.init()) {
-        Logger::abort("FAILED TO INITIALIZE TEXT-MANAGER!");
-    }
-
-    if (!resourceManager.initialize()) {
-        Logger::abort("FAILED TO INITIALIZE RESOURCE-MANAGER!");
-    }
-
-    if (!renderer.init()) {
-        Logger::abort("FAILED TO INITIALIZE RENDERER!");
-    }
 
     static EngineContext mainContext {
 
@@ -53,7 +34,7 @@ bool SnowEngine::init() {
 
     sceneManager.allocateScene(new Scene1());
     sceneManager.startNextScene();
-        
+
     return true;
 }
 
@@ -77,27 +58,47 @@ void SnowEngine::update(const float dt) {
 
 void SnowEngine::render() {
 
-    const Shader& shader = resourceManager.shaderManager.get("test3D");
-
-    shader.use();
-    shader.setMat4("projection", Camera::getProjection());
-    shader.setMat4("view", Camera::getView());
-    shader.setMat4("model", glm::mat4(1.0f));
+    frameBuffer.bind();
+    renderer.clear(colors::BLACK);
 
     sceneManager.render();
+
+    // Final Render
+    renderer.bindDefaultFrameBuffer();
+    renderer.clear();
+    
+    frameBuffer.bindColorTexture(0);
+    renderFrame(0);
+
+    this->renderText(
+        "SNOW ENGINE",
+        "Lato-Bold",
+        colors::WHITE,
+        glm::vec2(10.0f, 680.0f), 
+        0.3f
+    );
+
+    renderer.endFrame(window);
+}
+
+void SnowEngine::renderFrame(const GLuint textureUnit) {
+
+    renderer.toggleDepthTest(false);
+
+    const Shader& shader = resourceManager.shaderManager.get("frame_default");
+    // const Shader& shader = resourceManager.shaderManager.get("frame_depth");
+
+    shader.use();
+    shader.setInt("screen", textureUnit);
+
+    gfx::renderScreenQuad();
+
+    renderer.resetDepth();
 }
 
 void SnowEngine::terminate() {
 
     sceneManager.destroy();
-    
-    resourceManager.destroy();
-    textManager.destroy();
-
-    Logger::shutdown();
-
-    window.terminate();
-    renderer.terminate();
 }
 
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ //

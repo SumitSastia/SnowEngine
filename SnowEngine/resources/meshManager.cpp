@@ -1,39 +1,38 @@
 #include "meshManager.h"
 
 #include "shapes.h"
+
+#include "utils/assert.h"
 #include "utils/logger.h"
 
-bool MeshManager::initialize() {
-
-    lastFreeMesh = 0U;
+MeshManager::MeshManager() {
 
     quad_meshID = uploadMesh2D(shape::quad);
     cube_meshID = uploadMesh3D(shape::cube);
 
-    return true;
+    cubeNorm_meshID = uploadMesh3D(shape::cubeNorm);
 }
 
-void MeshManager::terminate() {
+const MeshHandle MeshManager::getMeshID() {
 
-    for (auto& it: gpuMeshes) {
-        it.second.destroy();
-    }
+    SNOW_ASSERT (
+        lastFreeMesh < MAX_MESHES,
+        "MAX_MESHES ALLOCATION REACHED!"
+    )
+
+    return lastFreeMesh++;
 }
 
-uint32_t MeshManager::uploadMesh2D(const Mesh2D& mesh) {
+MeshHandle MeshManager::uploadMesh2D(const Mesh2D& mesh) {
 
-    MeshGPU meshGPU;
+    const MeshHandle meshID = getMeshID();
 
-    glGenBuffers(1, &meshGPU.VBO);
-    glGenBuffers(1, &meshGPU.EBO);
-    glGenVertexArrays(1, &meshGPU.VAO);
-    
-    const uint32_t meshID = getMeshID();
+    gpuMeshes.try_emplace(meshID);
+
+    MeshGPU& meshGPU = gpuMeshes.at(meshID);
     meshGPU.indicesCount = mesh.indices.size();
 
-    gpuMeshes.emplace(meshID, meshGPU);
-
-    // --------------------------------------- //
+    // ----------------------------------------------------------- //
 
     glBindVertexArray(meshGPU.VAO);
 
@@ -83,20 +82,16 @@ uint32_t MeshManager::uploadMesh2D(const Mesh2D& mesh) {
     return meshID;
 }
 
-uint32_t MeshManager::uploadMesh3D(const Mesh3D& mesh) {
+MeshHandle MeshManager::uploadMesh3D(const Mesh3D& mesh) {
 
-    MeshGPU meshGPU;
+    const MeshHandle meshID = getMeshID();
 
-    glGenBuffers(1, &meshGPU.VBO);
-    glGenBuffers(1, &meshGPU.EBO);
-    glGenVertexArrays(1, &meshGPU.VAO);
-    
-    const uint32_t meshID = getMeshID();
+    gpuMeshes.try_emplace(meshID);
+
+    MeshGPU& meshGPU = gpuMeshes.at(meshID);
     meshGPU.indicesCount = mesh.indices.size();
-    
-    gpuMeshes.emplace(meshID, meshGPU);
 
-    // --------------------------------------- //
+    // ----------------------------------------------------------- //
 
     glBindVertexArray(meshGPU.VAO);
 
@@ -157,7 +152,88 @@ uint32_t MeshManager::uploadMesh3D(const Mesh3D& mesh) {
     return meshID;
 }
 
-void MeshManager::drawMesh(const uint32_t meshID) const {
+MeshHandle MeshManager::uploadMesh3D(const Mesh3DNorm& mesh) {
+
+    const MeshHandle meshID = getMeshID();
+
+    gpuMeshes.try_emplace(meshID);
+
+    MeshGPU& meshGPU = gpuMeshes.at(meshID);
+    meshGPU.indicesCount = mesh.indices.size();
+
+    // ----------------------------------------------------------- //
+
+    glBindVertexArray(meshGPU.VAO);
+
+    glBindBuffer(GL_ARRAY_BUFFER, meshGPU.VBO);
+
+    glBufferData(
+        GL_ARRAY_BUFFER,
+        mesh.vertices.size() * sizeof(Vertex3DNorm),
+        mesh.vertices.data(),
+        GL_STATIC_DRAW
+    );
+
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, meshGPU.EBO);
+
+    glBufferData(
+        GL_ELEMENT_ARRAY_BUFFER,
+        meshGPU.indicesCount * sizeof(uint32_t),
+        mesh.indices.data(),
+        GL_STATIC_DRAW
+    );
+
+    // Position
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(
+        0,
+        3,
+        GL_FLOAT,
+        GL_FALSE,
+        11 * sizeof(float), 
+        (void*)0
+    );
+
+    // Normal
+    glEnableVertexAttribArray(1);
+    glVertexAttribPointer(
+        1,
+        3,
+        GL_FLOAT,
+        GL_FALSE,
+        11 * sizeof(float),
+        (void*)offsetof(Vertex3DNorm, normal)
+    );
+
+    // Bitangent
+    glEnableVertexAttribArray(2);
+    glVertexAttribPointer(
+        2,
+        3,
+        GL_FLOAT,
+        GL_FALSE,
+        11 * sizeof(float),
+        (void*)offsetof(Vertex3DNorm, tangent)
+    );
+
+    // TextureCords
+    glEnableVertexAttribArray(3);
+    glVertexAttribPointer(
+        3,
+        2,
+        GL_FLOAT,
+        GL_FALSE,
+        11 * sizeof(float),
+        (void*)offsetof(Vertex3DNorm, textureCords)
+    );
+
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
+    glBindVertexArray(0);
+
+    return meshID;
+}
+
+void MeshManager::drawMesh(const MeshHandle meshID) const {
     
     const auto it = gpuMeshes.find(meshID);
 
@@ -168,7 +244,7 @@ void MeshManager::drawMesh(const uint32_t meshID) const {
     it->second.draw();
 }
 
-const MeshGPU& MeshManager::getMesh(const uint32_t meshID) const {
+const MeshGPU& MeshManager::getMesh(const MeshHandle meshID) const {
     
     const auto it = gpuMeshes.find(meshID);
 

@@ -5,17 +5,21 @@
 
 #include "SnowEngine/renderer/shader.h"
 
+#define MAX_SHADERS 256U
+
+typedef uint32_t ShaderHandle;
+
 class ShaderManager {
 
 public:
 
-    bool initShaders();
-    void terminate();
+    ShaderManager();
+    ~ShaderManager() = default;
 
-    uint32_t getID(const std::string name) const;
+    ShaderHandle getHandle(const std::string name) const;
 
     const Shader& get(const std::string name) const;
-    const Shader& get(const uint32_t shaderID) const;
+    const Shader& get(const ShaderHandle shaderID) const;
 
     //-------------------------------------------------//
 
@@ -59,12 +63,12 @@ public:
 
 private:
 
-    uint32_t lastShaderID = 0U;
+    ShaderHandle lastShaderID = 1U;
 
-    std::unordered_map <uint32_t, Shader> loadedShaders;
-    std::unordered_map <std::string, uint32_t> references;
+    std::unordered_map <ShaderHandle, Shader> loadedShaders;
+    std::unordered_map <std::string, ShaderHandle> references;
 
     bool duplicateShader(const std::string name);
 
-    const uint32_t getNextID() { return lastShaderID++; }
+    const ShaderHandle getShaderID();
 };

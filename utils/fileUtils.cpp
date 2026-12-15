@@ -1,5 +1,7 @@
 #include "fileUtils.h"
+
 #include "assert.h"
+#include "stringUtils.h"
 
 #include <fstream>
 #include <sstream>
@@ -41,12 +43,14 @@ std::string loadFilePreprocess(const std::string& path) {
             std::string headerName = line.substr(temp1 + 1, temp2 - temp1 - 1);
 
             // Header filePath
-            std::filesystem::path headerPath = std::filesystem::weakly_canonical(std::filesystem::path(path).parent_path() / ".." / headerName);
+            // std::filesystem::path headerPath = std::filesystem::weakly_canonical(std::filesystem::path(path).parent_path() / headerName);
 
             // std::cout << "Preprocessing: " << path << '\n';
             // std::cout << "Header: " << headerPath << std::endl;
 
-            const std::string headerPathStr = headerPath.string();
+            // const std::string headerPathStr = headerPath.string();
+
+            std::string headerPathStr = getParentPath(path) + headerName;
             std::string header_str = loadFile(headerPathStr.c_str());
 
             output << header_str << '\n';

@@ -48,8 +48,6 @@ void CameraUBO::update() {
     }
 }
 
-#include "utils/logger.h"
-
 void CameraUBO::upload() {
 
     glBindBuffer(GL_UNIFORM_BUFFER, ubo);

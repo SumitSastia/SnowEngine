@@ -25,29 +25,60 @@ class Font {
 public:
 
     Font(FT_Library ft, const std::string path);
+    ~Font();
+
+    Font(const Font&) = delete;
+    Font& operator=(const Font&) = delete;
+
+    Font(Font&& other) noexcept {
+
+        VAO = other.VAO;
+        VBO = other.VBO;
+
+        font = other.font;
+        Characters = other.Characters;
+    }
+
+    Font& operator=(Font&& other) noexcept {
+
+        if (this != &other) {
+
+            this->destroy();
+            
+            VAO = other.VAO;
+            VBO = other.VBO;
+            
+            font = other.font;
+            Characters = other.Characters;
+        }
+
+        return *this;
+    }
 
     void bindVAO();
     void bindVBO();
-    void destroy();
 
     std::map <char, TextCharacter> getCharacters() const { return Characters; }
 
 private:
 
+    GLuint VAO = 0U;
+    GLuint VBO = 0U;
+
     FT_Face font;
-
     std::map <char, TextCharacter> Characters;
-    glm::mat4 projection;
 
-    GLuint VAO, VBO;
+    void destroy();
 };
 
 class TextManager {
 
 public:
 
-    bool init();
-    void addFont(const std::string path);
+    TextManager();
+    ~TextManager();    
+
+    void addFont(const std::string& path);
 
     void renderText(
         std::string& text,
@@ -56,10 +87,10 @@ public:
         float scale
     );
 
-    void destroy();
-
 private:
-
+    
     FT_Library ft;
     std::unordered_map <std::string, Font> loadedFonts;
+
+    void destroy();
 };

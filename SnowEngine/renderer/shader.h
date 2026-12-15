@@ -1,17 +1,36 @@
 #pragma once
 
 #include <glm/glm.hpp>
+#include <glad/glad.h>
 
 class Shader {
 
 public:
 
-    Shader(): shaderProgram(0U) {}
+    Shader();
+    ~Shader();
+
+    Shader(const Shader&) = delete;
+    Shader& operator=(const Shader&) = delete;
+
+    Shader(Shader&& other) noexcept {
+        shaderProgram = other.shaderProgram;
+    }
+
+    Shader& operator=(Shader&& other) noexcept {
+
+        if (this != &other) {
+
+            this->destroy();
+            shaderProgram = other.shaderProgram;
+        }
+
+        return *this;
+    }
 
     void use() const;
-    void destroy();
 
-    void attachShader(const unsigned int shader);
+    void attachShader(const GLuint shader);
     bool linkShaderProgram();
 
     // ------------------------------ Shader Uniform Setter ------------------------------ //
@@ -31,5 +50,7 @@ public:
     // void setDirectionalLight(const std::string& target, const lights::DirectionalLight& dl) const;
 
 private:
-    unsigned int shaderProgram;
+
+    GLuint shaderProgram = 0U;
+    void destroy();
 };

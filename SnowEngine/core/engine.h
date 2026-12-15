@@ -6,15 +6,13 @@
 
 #include "SnowEngine/renderer/renderer.h"
 #include "SnowEngine/renderer/text.h"
+#include "SnowEngine/renderer/frames/frameBuffer.h"
 
 #include "SnowEngine/resources/resource.h"
-#include "SnowEngine/resources/materialManager.h"
 
 #include "SnowEngine/scene/sceneManager.h"
 
 #include "SnowEngine/renderer/buffers/cameraBuffer.h"
-
-// #include "SnowEngine/core/context.h"
 
 class SnowEngine {
 
@@ -26,6 +24,8 @@ public:
     void update(const float dt);
     void render();
     void terminate();
+
+    void renderFrame(const GLuint textureUnit);
 
     void stop() { is_running = false; }
     bool isRunning() const { return is_running; }
@@ -58,8 +58,9 @@ private:
 
     ResourceManager resourceManager;
     SceneManager sceneManager;
-
     TextManager textManager;
+
+    DefaultFrameBuffer frameBuffer;
 
     bool is_running;
 };

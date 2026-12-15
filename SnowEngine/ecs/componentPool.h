@@ -25,6 +25,10 @@ public:
 
     bool has(const Entity entity) const;
 
+    std::vector<T>& getComponents() {
+        return components;
+    }
+
     const std::vector<T>& getComponents() const {
         return components;
     }

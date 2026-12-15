@@ -11,11 +11,13 @@ class Renderer {
 
 public:
 
-    bool init();
-    void terminate();
-
+    Renderer();
+    ~Renderer() = default;
+    
     void clear();
-    void render();
+    void clear(const glm::vec3& color);
+
+    void bindDefaultFrameBuffer() const;
 
     void toggleBlending(const bool state);
     void toggleDepthTest(const bool state);
@@ -53,4 +55,6 @@ private:
 
     bool currTriangleFillState;
     bool lastTriangleFillState;
+
+    // void terminate();
 };

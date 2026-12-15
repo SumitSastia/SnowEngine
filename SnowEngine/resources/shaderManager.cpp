@@ -70,38 +70,44 @@ const std::vector <DefaultShaders> default_shaders = {
     // 3D Shaders
 
     { "test3D",   "ecs/generic3d.vert", "ecs/test.frag" },
-    { "light3D",  "lights/ecs.vert",    "lights/light.frag" },
+    { "light3D",  "lights/ecs.vert",    "lights/ecs.frag" },
     { "albedo3D", "ecs/generic3d.vert", "ecs/albedo.frag" },
-    
-    { "phong3D",     "ecs/generic3d.vert",  "ecs/phong.frag" },
-    { "phongNorm3D", "ecs/norm3d.vert",     "ecs/normPhong.frag" },
-    { "phongInst3D", "ecs/instance3d.vert", "ecs/phong.frag" },
-    
-    { "pbr3D",     "ecs/generic3d.vert",  "ecs/pbr.frag" },
-    { "pbrNorm3D", "ecs/norm3d.vert",     "ecs/normPbr.frag" },
-    { "pbrInst3D", "ecs/instance3d.vert", "ecs/pbr.frag" },
 
-    { "gbuffer3D",     "deferred/gbuffer3d.vert", "deferred/ecs_gbuffer.frag" },
-    { "gbufferNorm3D", "deferred/gbuffer_normalTex3d.vert", "deferred/gbuffer_normalTex.frag" },
-    { "gbufferInst3D", "deferred/gbufferInst.vert", "deferred/ecs_gbuffer.frag" },
+    { "phong3D", "ecs/generic3d.vert", "obj3d/phong.frag" },
+    
+    { "pbr3D",       "ecs/generic3d.vert",  "obj3d/pbr.frag" },
+    { "pbrNorm3D",   "ecs/norm3d.vert",     "obj3d/normPbr.frag" },
+    { "pbrHeight3D", "obj3d/height3d.vert", "obj3d/height3d.frag" },
+
+    // { "phong3D",     "ecs/generic3d.vert",  "ecs/phong.frag" },
+    // { "phongNorm3D", "ecs/norm3d.vert",     "ecs/normPhong.frag" },
+    // { "phongInst3D", "ecs/instance3d.vert", "ecs/phong.frag" },
+    
+    // { "pbr3D",     "ecs/generic3d.vert",  "ecs/pbr.frag" },
+    // { "pbrNorm3D", "ecs/norm3d.vert",     "ecs/normPbr.frag" },
+    // { "pbrInst3D", "ecs/instance3d.vert", "ecs/pbr.frag" },
+
+    // { "gbuffer3D",     "deferred/gbuffer3d.vert", "deferred/ecs_gbuffer.frag" },
+    // { "gbufferNorm3D", "deferred/gbuffer_normalTex3d.vert", "deferred/gbuffer_normalTex.frag" },
+    // { "gbufferInst3D", "deferred/gbufferInst.vert", "deferred/ecs_gbuffer.frag" },
 
     // 2D Shaders
 
-    { "albedo2D", "ecs/generic2d.vert", "ecs/albedo.frag" },
+    // { "albedo2D", "ecs/generic2d.vert", "ecs/albedo.frag" },
 
-    { "phong2D",     "ecs/generic2d.vert",  "ecs/phong.frag" },
-    { "phongNorm2D", "ecs/norm2d.vert",     "ecs/normPhong.frag" },
-    { "phongInst2D", "ecs/instance2d.vert", "ecs/phong.frag" },
+    // { "phong2D",     "ecs/generic2d.vert",  "ecs/phong.frag" },
+    // { "phongNorm2D", "ecs/norm2d.vert",     "ecs/normPhong.frag" },
+    // { "phongInst2D", "ecs/instance2d.vert", "ecs/phong.frag" },
 
-    { "pbr2D",     "ecs/generic2d.vert",  "ecs/pbr.frag" },
-    { "pbrNorm2D", "ecs/norm2d.vert",     "ecs/normPbr.frag" },
-    { "pbrInst2D", "ecs/instance2d.vert", "ecs/pbr.frag" },
+    // { "pbr2D",     "ecs/generic2d.vert",  "ecs/pbr.frag" },
+    // { "pbrNorm2D", "ecs/norm2d.vert",     "ecs/normPbr.frag" },
+    // { "pbrInst2D", "ecs/instance2d.vert", "ecs/pbr.frag" },
 
-    { "gbuffer2D",     "deferred/gbuffer2d.vert", "deferred/ecs_gbuffer.frag" },
-    { "gbufferNorm2D", "deferred/gbuffer_normalTex2d.vert", "deferred/gbuffer_normalTex.frag" },
+    // { "gbuffer2D",     "deferred/gbuffer2d.vert", "deferred/ecs_gbuffer.frag" },
+    // { "gbufferNorm2D", "deferred/gbuffer_normalTex2d.vert", "deferred/gbuffer_normalTex.frag" },
 
-    { "parallax2D", "ecs/p2d.vert", "ecs/p2d.frag" },
-    { "cloth2D", "cloth/cloth.vert", "cloth/cloth.frag" },
+    // { "parallax2D", "ecs/p2d.vert", "ecs/p2d.frag" },
+    // { "cloth2D", "cloth/cloth.vert", "cloth/cloth.frag" },
 
     // Utils
 
@@ -154,7 +160,7 @@ const std::vector <DefaultShaders> default_shaders = {
     { "ssao", "frameBuffs/default_fb.vert", "ssao/ssao.frag" },
     { "ssao_blur", "frameBuffs/default_fb.vert", "ssao/ssaoBlur.frag" },
 
-    { "deferredRendering", "frameBuffs/default_fb.vert", "frameBuffs/deferred.frag" }
+    // { "deferredRendering", "frameBuffs/default_fb.vert", "frameBuffs/deferred.frag" }
 };
 
 const std::vector <DefaultGeomShaders> default_shaders_geom = {
@@ -184,7 +190,7 @@ const std::vector <DefaultComputeShaders> default_shaders_comp = {
 
 // --------------------------------------------------------------------------------------------- //
 
-bool ShaderManager::initShaders() {
+ShaderManager::ShaderManager() {
 
     const std::string basePath = "../shaders/";
 
@@ -222,8 +228,6 @@ bool ShaderManager::initShaders() {
 
     shader.use();
     shader.setMat4("projection", projection);
-
-    return true;
 }
 
 bool ShaderManager::duplicateShader(const std::string name) {
@@ -239,7 +243,17 @@ bool ShaderManager::duplicateShader(const std::string name) {
     return false;
 }
 
-uint32_t ShaderManager::getID(const std::string name) const {
+const ShaderHandle ShaderManager::getShaderID() {
+
+    SNOW_ASSERT (
+        lastShaderID < MAX_SHADERS,
+        "MAX_SHADERS ALLOCATION REACHED!"
+    )
+
+    return lastShaderID++;
+}
+
+ShaderHandle ShaderManager::getHandle(const std::string name) const {
 
     auto it = references.find(name);
 
@@ -265,7 +279,7 @@ const Shader& ShaderManager::get(const std::string name) const {
     return loadedShaders.at(it->second);
 }
 
-const Shader& ShaderManager::get(const uint32_t shaderID) const {
+const Shader& ShaderManager::get(const ShaderHandle shaderID) const {
     
     auto it = loadedShaders.find(shaderID);
 
@@ -278,14 +292,14 @@ const Shader& ShaderManager::get(const uint32_t shaderID) const {
     return loadedShaders.at(shaderID);
 }
 
-void ShaderManager::terminate() {
+// void ShaderManager::terminate() {
 
-    for (auto& shader: loadedShaders) {
-        shader.second.destroy();
-    }
+//     for (auto& shader: loadedShaders) {
+//         shader.second.destroy();
+//     }
 
-    loadedShaders.clear();
-}
+//     loadedShaders.clear();
+// }
 
 // --------------------------------------------------------------------------------------------- //
 
@@ -359,15 +373,17 @@ bool ShaderManager::loadString(
         return false;
     }
 
-    Shader shader;
+    const ShaderHandle shaderID = getShaderID();
+    
+    loadedShaders.try_emplace(shaderID);
+    Shader& shader = loadedShaders.at(shaderID);
+
     shader.attachShader(computeShader);
     
     if (!shader.linkShaderProgram()) return false;
-
-    const uint32_t shaderID = getNextID();
-
-    loadedShaders.insert({shaderID, shader});
     references.insert({name, shaderID});
+
+    glDeleteShader(computeShader);
 
     return true;
 }
@@ -412,16 +428,19 @@ bool ShaderManager::loadString(
         return false;
     }
 
-    Shader shader;
+    const ShaderHandle shaderID = getShaderID();
+    
+    loadedShaders.try_emplace(shaderID);
+    Shader& shader = loadedShaders.at(shaderID);
+    
     shader.attachShader(vertexShader);
     shader.attachShader(fragmentShader);
-
+    
     if (!shader.linkShaderProgram()) return false;
-
-    const uint32_t shaderID = getNextID();
-
-    loadedShaders.insert({shaderID, shader});
     references.insert({name, shaderID});
+
+    glDeleteShader(vertexShader);
+    glDeleteShader(fragmentShader);
 
     return true;
 }
@@ -478,21 +497,21 @@ bool ShaderManager::loadString(
         return false;
     }
 
-    Shader shader;
+    const ShaderHandle shaderID = getShaderID();
+    
+    loadedShaders.try_emplace(shaderID);
+    Shader& shader = loadedShaders.at(shaderID);
+
     shader.attachShader(vertexShader);
     shader.attachShader(geometryShader);
     shader.attachShader(fragmentShader);
 
     if (!shader.linkShaderProgram()) return false;
+    references.insert({name, shaderID});
 
     glDeleteShader(vertexShader);
     glDeleteShader(geometryShader);
     glDeleteShader(fragmentShader);
-
-    const uint32_t shaderID = getNextID();
-
-    loadedShaders.insert({shaderID, shader});
-    references.insert({name, shaderID});
 
     return true;
 }

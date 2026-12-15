@@ -1,35 +1,35 @@
 #include "materialManager.h"
 
+#include "utils/assert.h"
 #include "utils/logger.h"
 
-bool MaterialManager::initialize() {
-    return true;
+const MaterialHandle MaterialManager::getMatID() {
+
+    SNOW_ASSERT (
+        lastFreeMaterial < MAX_MATERIALS,
+        "MAX_TEXTURES ALLOCATION REACHED!"
+    )
+
+    return lastFreeMaterial++;
 }
 
-void MaterialManager::terminate() {
+MaterialHandle MaterialManager::loadMaterial(MaterialData material) {
 
-    for (auto& material: materials) {
-        material.second.destroy();
-    }
+    const uint32_t materialID = this->getMatID();
+    materials.try_emplace(materialID);
 
-    materials.clear();
-}
-
-uint32_t MaterialManager::loadMaterial(const Material& material) {
-
-    const uint32_t materialID = this->getID();
-    
-    materials.insert({ materialID, material });
+    MaterialData& newMaterial = materials.at(materialID);
+    newMaterial = std::move(material);
 
     return materialID;
 }
 
-const Material& MaterialManager::get(const uint32_t materialID) const {
+const MaterialData& MaterialManager::get(const MaterialHandle handle) const {
 
-    auto it = materials.find(materialID);
+    auto it = materials.find(handle);
 
     if (it == materials.end()) {
-        Logger::abort("Unknown Material: ID '{}'", materialID);
+        Logger::abort("Unknown Material: ID '{}'", handle);
     }
 
     return it->second;

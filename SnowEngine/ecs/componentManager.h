@@ -22,6 +22,9 @@ public:
 
     template <typename T>
     bool hasComponent(const Entity entity) const;
+    
+    template <typename T>
+    ComponentPool<T>& getPool();
 
     template <typename T>
     const ComponentPool<T>& getPool() const;
@@ -29,15 +32,12 @@ public:
 private:
 
     std::unordered_map <std::type_index, std::unique_ptr<IComponentPool>> componentPools;
-
-    template <typename T>
-    ComponentPool<T>& getPool();
 };
 
 // --------------------------------------------------------------------------------------------- //
 
 template <typename T>
-const ComponentPool<T>& ComponentManager::getPool() const {
+ComponentPool<T>& ComponentManager::getPool() {
 
     const std::type_index typeID = typeid(T);
 
@@ -51,7 +51,7 @@ const ComponentPool<T>& ComponentManager::getPool() const {
 }
 
 template <typename T>
-ComponentPool<T>& ComponentManager::getPool() {
+const ComponentPool<T>& ComponentManager::getPool() const {
 
     const std::type_index typeID = typeid(T);
 

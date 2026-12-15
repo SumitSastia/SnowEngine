@@ -2,12 +2,16 @@
 
 #include "utils/logger.h"
 
+#include "SnowEngine/ecs/systems/updatePointLights.h"
+
 bool SceneManager::init(EngineContext* context) {
 
     currentScene = nullptr;
     nextScene = nullptr;
 
     this->context = context;
+
+    pointLightUBO.init();
 
     return true;
 }
@@ -50,7 +54,9 @@ void SceneManager::startNextScene() {
 void SceneManager::update(const float deltaTime) {
 
     if (currentScene) {
+
         currentScene->update(deltaTime);
+        updatePointLights(currentScene->getWorld(), pointLightUBO);
     }
 }
 

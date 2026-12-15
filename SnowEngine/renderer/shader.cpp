@@ -1,26 +1,17 @@
 #include "shader.h"
 
 #include "utils/logger.h"
-
-#include <glad/glad.h>
 #include <glm/gtc/type_ptr.hpp>
+
+Shader::Shader() {
+    shaderProgram = glCreateProgram();
+}
 
 void Shader::use() const {
     glUseProgram(shaderProgram);
 }
 
-void Shader::destroy() {
-
-    glDeleteProgram(shaderProgram);
-    shaderProgram = 0U;
-}
-
-void Shader::attachShader(const unsigned int shader) {
-
-    if (!shaderProgram) {
-        shaderProgram = glCreateProgram();
-    }
-
+void Shader::attachShader(const GLuint shader) {
     glAttachShader(shaderProgram, shader);
 }
 
@@ -40,6 +31,14 @@ bool Shader::linkShaderProgram() {
     }
 
     return true;
+}
+
+void Shader::destroy() {
+    if (shaderProgram) glDeleteProgram(shaderProgram);
+}
+
+Shader::~Shader() {
+    this->destroy();
 }
 
 // ------------------------------ Shader Uniform Setter ------------------------------ //

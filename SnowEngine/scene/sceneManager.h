@@ -3,6 +3,8 @@
 #include "scene.h"
 #include "SnowEngine/core/context.h"
 
+#include "SnowEngine/renderer/buffers/pointLightBuffer.h"
+
 class SceneManager {
 
 public:
@@ -24,4 +26,6 @@ private:
 
     Scene* currentScene;
     Scene* nextScene;
+
+    PointLightUBO pointLightUBO;
 };

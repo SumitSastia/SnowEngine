@@ -1,14 +1,12 @@
-#include <iostream>
-
 #include "window.h"
 #include <glad/glad.h>
 
-bool Window::init() {
+#include "utils/logger.h"
+
+Window::Window() {
 
     if (glfwInit() != GLFW_TRUE) {
-
-        std::cerr << "ERROR::UNABLE TO INITIALIZE GLFW!\n" ;
-        return false;
+        Logger::error("UNABLE TO INITIALIZE GLFW!");
     }
 
     // OpenGL Configurations //
@@ -26,9 +24,7 @@ bool Window::init() {
     monitor = glfwGetPrimaryMonitor();
 
     if (!monitor) {
-
-        std::cerr << "ERROR::UNABLE TO GET PRIMARY MONITOR!\n" ;
-        return false;
+        Logger::error("UNABLE TO GET PRIMARY MONITOR!");
     }
 
     // Window //
@@ -40,9 +36,7 @@ bool Window::init() {
     );
 
     if (!window) {
-
-        std::cerr << "ERROR::UNABLE TO INITIALIZE WINDOW!\n" ;
-        return false;
+        Logger::error("UNABLE TO INITIALIZE WINDOW");
     }
 
     glfwMakeContextCurrent(window);
@@ -50,9 +44,7 @@ bool Window::init() {
     // GLAD //
 
     if (!gladLoadGL()) {
-
-        std::cerr << "ERROR::UNABLE TO LOAD OPENGL (GLAD)!\n" ;
-        return false;
+        Logger::error("UNABLE TO LOAD OPENGL (GLAD)");
     }
 
     // gladLoadGLLoader((GLADloadproc)glfwGetProcAddress);
@@ -71,16 +63,14 @@ bool Window::init() {
     int frameWidth, frameHeight;
     glfwGetFramebufferSize(window, &frameWidth, &frameHeight);
     glViewport(0, 0, frameWidth, frameHeight);
+}
 
-    return true;
+Window::~Window() {
+
+    glfwDestroyWindow(window);
+    glfwTerminate();
 }
 
 void Window::toggleVsync(const bool vsync) {
     glfwSwapInterval(vsync);
-}
-
-void Window::terminate() {
-    
-    glfwDestroyWindow(window);
-    glfwTerminate();
 }

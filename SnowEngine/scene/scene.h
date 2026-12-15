@@ -3,12 +3,15 @@
 #include <string>
 
 #include "SnowEngine/core/context.h"
+#include "SnowEngine/ecs/world.h"
 
 class Scene {
 
 public:
 
     std::string scene_name = "";
+
+    const World& getWorld() const { return world; }
 
     virtual bool initialize(EngineContext* context) = 0;
 
@@ -21,4 +24,5 @@ public:
 protected:
 
     Scene() = default;
+    World world;
 };

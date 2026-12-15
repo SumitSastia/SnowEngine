@@ -1,8 +1,6 @@
 #pragma once
 
-#include "SnowEngine/ecs/world.h"
 #include "SnowEngine/scene/scene.h"
-
 #include "SnowEngine/core/context.h"
 
 class Scene1 : public Scene {
@@ -21,6 +19,7 @@ private:
 
     EngineContext* context;
 
-    World world;
     Entity box;
+    Entity box2;
+    Entity light;
 };

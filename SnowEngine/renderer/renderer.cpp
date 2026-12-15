@@ -4,7 +4,7 @@
 
 #include "utils/logger.h"
 
-bool Renderer::init() {
+Renderer::Renderer() {
 
     currBlendState = false;
     currDepthState = false;
@@ -27,8 +27,6 @@ bool Renderer::init() {
     Logger::info("BLENDING:         {}", currBlendState? "ENABLED" : "DISABLED");
     Logger::info("DEPTH_TEST:       {}", currDepthState? "ENABLED" : "DISABLED");
     Logger::info("BACKFACE_CULLING: {}", currCullState?  "ENABLED" : "DISABLED");
-
-    return true;
 }
 
 void Renderer::clear() {
@@ -37,12 +35,14 @@ void Renderer::clear() {
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 }
 
-void Renderer::render() {
+void Renderer::clear(const glm::vec3& color) {
 
+    glClearColor(color.r, color.g, color.b, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 }
 
-void Renderer::terminate() {
-
+void Renderer::bindDefaultFrameBuffer() const {
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }
 
 void Renderer::toggleBlending(const bool state) {

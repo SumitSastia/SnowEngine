@@ -3,25 +3,25 @@
 #include <cstdint>
 #include <unordered_map>
 
-#include "SnowEngine/renderer/material.h"
+#include "SnowEngine/renderer/materialData.h"
 
 #define TEST_MATERIAL_ID 0U
+#define MAX_MATERIALS 512U
+
+typedef uint32_t MaterialHandle;
 
 class MaterialManager {
 
 public:
 
-    bool initialize();
-    void terminate();
+    MaterialHandle loadMaterial(MaterialData material);
 
-    uint32_t loadMaterial(const Material& material);
-
-    const Material& get(const uint32_t materialID) const;
+    const MaterialData& get(const MaterialHandle handle) const;
 
 private:
 
-    uint32_t lastFreeMaterial = 0U;
-    std::unordered_map <uint32_t, Material> materials;
+    MaterialHandle lastFreeMaterial = 0U;
+    std::unordered_map <MaterialHandle, MaterialData> materials;
     
-    const uint32_t getID() { return lastFreeMaterial++; }
+    const MaterialHandle getMatID();
 };

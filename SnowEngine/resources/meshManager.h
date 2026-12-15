@@ -5,31 +5,38 @@
 
 #include <unordered_map>
 
+#define MAX_MESHES 512U
+
+typedef uint32_t MeshHandle;
+
 class MeshManager {
 
 public:
 
-    bool initialize();
-    void terminate();
+    MeshManager();
+    ~MeshManager() = default;
 
-    uint32_t uploadMesh2D(const Mesh2D& mesh);
-    uint32_t uploadMesh3D(const Mesh3D& mesh);
+    MeshHandle uploadMesh2D(const Mesh2D& mesh);
+    MeshHandle uploadMesh3D(const Mesh3D& mesh);
+    MeshHandle uploadMesh3D(const Mesh3DNorm& mesh);
     
-    void drawMesh(const uint32_t meshID) const;
+    void drawMesh(const MeshHandle meshID) const;
 
-    const MeshGPU& getMesh(const uint32_t meshID) const;
+    const MeshGPU& getMesh(const MeshHandle meshID) const;
 
-    uint32_t getQuad() { return quad_meshID; }
-    uint32_t getCube() { return cube_meshID; }
+    MeshHandle getQuad() { return quad_meshID; }
+    MeshHandle getCube() { return cube_meshID; }
+    MeshHandle getCubeNorm() { return cubeNorm_meshID; }
 
 private:
 
-    uint32_t quad_meshID;
-    uint32_t cube_meshID;
+    MeshHandle quad_meshID;
+    MeshHandle cube_meshID;
+    MeshHandle cubeNorm_meshID;
 
-    uint32_t lastFreeMesh;
+    MeshHandle lastFreeMesh = 0U;
 
-    std::unordered_map <uint32_t, MeshGPU> gpuMeshes;
+    std::unordered_map <MeshHandle, MeshGPU> gpuMeshes;
 
-    uint32_t getMeshID() { return lastFreeMesh++; }
+    const MeshHandle getMeshID();
 };

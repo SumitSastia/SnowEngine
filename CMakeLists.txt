@@ -29,12 +29,17 @@ add_executable(
     SnowEngine/renderer/shader.cpp
     SnowEngine/renderer/text.cpp
     SnowEngine/renderer/meshGPU.cpp
+    SnowEngine/renderer/texture.cpp
     
     SnowEngine/renderer/buffers/cameraBuffer.cpp
+    SnowEngine/renderer/buffers/pointLightBuffer.cpp
+
+    SnowEngine/renderer/frames/frameBuffer.cpp
 
     SnowEngine/resources/meshManager.cpp
     SnowEngine/resources/shaderManager.cpp
     SnowEngine/resources/materialManager.cpp
+    SnowEngine/resources/textureManager.cpp
     SnowEngine/resources/resource.cpp
     
     ${ECS_SRC}
@@ -42,6 +47,7 @@ add_executable(
     SnowEngine/scene/sceneManager.cpp
     
     utils/fileUtils.cpp
+    utils/stringUtils.cpp
 
     scene/scene1.cpp
 )

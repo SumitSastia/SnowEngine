@@ -1,8 +1,7 @@
 #include <iostream>
 
+#include "utils/logger.h"
 #include "SnowEngine/core/engine.h"
-#include "SnowEngine/renderer/text.h"
-#include "SnowEngine/resources/color.h"
 
 #define TESTING 0
 
@@ -14,8 +13,11 @@ int main() {
     float lastTime  = 0.0f;
     float deltaTime = 0.0f;
 
-    Window& window = engine.getWindow();
-    Renderer& renderer = engine.getRenderer();
+    if (!Logger::initialize()) {
+
+        std::cerr << "FAILED TO INITIALIZE LOGGER!\n";
+        std::abort();
+    }
 
     while (engine.isRunning()) {
 
@@ -29,32 +31,13 @@ int main() {
         engine.update(deltaTime);
 
         // Render
-        renderer.startFrame();
         engine.render();
-
-        // TextManager::renderText(
-        //     renderer,
-        //     "SNOWENGINE",
-        //     "Lato-Bold",
-        //     colors::WHITE,
-        //     glm::vec2(10.0f, 680.0f), 
-        //     0.3f
-        // );
-
-        engine.renderText(
-            "SNOW ENGINE",
-            "Lato-Bold",
-            colors::WHITE,
-            glm::vec2(10.0f, 680.0f), 
-            0.3f
-        );
-
-        renderer.endFrame(window.getWindow());
 
         if (TESTING) engine.stop();
     }
 
     engine.terminate();
+    Logger::shutdown();
 
     std::cout << "Exited Successfully!\n";
 

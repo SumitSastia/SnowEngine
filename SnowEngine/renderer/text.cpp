@@ -1,10 +1,13 @@
 #include "text.h"
-#include "utils/logger.h"
 
 #include <vector>
+#include <utility>
 
 #include <glad/glad.h>
 #include <glm/gtc/matrix_transform.hpp>
+
+#include "utils/logger.h"
+#include "utils/stringUtils.h"
 
 #include "SnowEngine/core/window.h"
 #include "SnowEngine/resources/shaderManager.h"
@@ -12,9 +15,6 @@
 std::vector <std::string> defaultFonts = {
     "Lato-Bold.ttf"
 };
-
-// FT_Library TextManager::ft {};
-// std::unordered_map <std::string, Font> TextManager::loadedFonts {};
 
 // --------------------------------------------------------------------------------------------- //
 
@@ -73,13 +73,6 @@ Font::Font(FT_Library ft, const std::string path) {
         Characters.insert(std::pair<char, TextCharacter>(c, character));
     }
 
-    // const Shader& shader = ShaderManager::get("text");
-
-    // glm::mat4 projection = glm::ortho(0.0f, (float)WINDOW_W, 0.0f, (float)WINDOW_H);
-
-    // shader.use();
-    // shader.setMat4("projection", projection);
-
     glGenVertexArrays(1, &VAO);
     glGenBuffers(1, &VBO);
 
@@ -105,20 +98,24 @@ void Font::bindVBO() {
 
 void Font::destroy() {
 
+    if (VAO) glDeleteBuffers(1, &VAO);
+    if (VBO) glDeleteBuffers(1, &VBO);
+
     if (font) {
         FT_Done_Face(font);
-        font = nullptr;
     }
+}
+
+Font::~Font() {
+    this->destroy();
 }
 
 // --------------------------------------------------------------------------------------------- //
 
-bool TextManager::init() {
+TextManager::TextManager() {
 
     if (FT_Init_FreeType(&ft)) {
-
         Logger::error("Failed to initialize FreeType Library!");
-        return false;
     }
 
     for (const auto& font: defaultFonts) {
@@ -127,20 +124,11 @@ bool TextManager::init() {
             "../assets/fonts/" + font
         );
     }
-
-    return true;
 }
 
-void TextManager::addFont(const std::string path) {
-
-    // Index Formatting
-    const std::size_t start = path.find_last_of('/') + 1;
-    const std::size_t end   = path.find_last_of('.');
-
-    const std::string index = path.substr(start, end - start);
-
-    Font newFont(ft, path);
-    loadedFonts.insert({ index, newFont });
+void TextManager::addFont(const std::string& path) {
+    
+    loadedFonts.try_emplace(getFileName(path), ft, path);
 }
 
 void TextManager::renderText(
@@ -199,14 +187,14 @@ void TextManager::renderText(
 
 void TextManager::destroy() {
 
-    for (auto& fonts: loadedFonts) {
-        fonts.second.destroy();
-    }
-
     loadedFonts.clear();
 
     if (ft) {
         FT_Done_FreeType(ft);
         ft = nullptr;
     }
+}
+
+TextManager::~TextManager() {
+    this->destroy();
 }

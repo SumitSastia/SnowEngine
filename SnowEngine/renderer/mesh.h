@@ -34,25 +34,25 @@ struct Vertex3D {
     }
 };
 
-// struct Vertex_n {
+struct Vertex3DNorm {
 
-//     glm::vec3 position;
-//     glm::vec3 normal;
-//     glm::vec3 bitangent;
-//     glm::vec2 textureCords;
+    glm::vec3 position;
+    glm::vec3 normal;
+    glm::vec3 tangent;
+    glm::vec2 textureCords;
 
-//     Vertex_n(
-//         const glm::vec3& position     = glm::vec3(0.0f),
-//         const glm::vec3& normal       = glm::vec3(0.0f),
-//         const glm::vec3& bitangent    = glm::vec3(0.0f),
-//         const glm::vec2& textureCords = glm::vec2(0.0f)
-//     ):
-//         position(position),
-//         normal(normal),
-//         bitangent(bitangent),
-//         textureCords(textureCords) {
-//     }
-// };
+    Vertex3DNorm(
+        const glm::vec3& position     = glm::vec3(0.0f),
+        const glm::vec3& normal       = glm::vec3(0.0f),
+        const glm::vec3& tangent      = glm::vec3(0.0f),
+        const glm::vec2& textureCords = glm::vec2(0.0f)
+    ):
+        position(position),
+        normal(normal),
+        tangent(tangent),
+        textureCords(textureCords) {
+    }
+};
 
 struct Mesh2D {
 
@@ -63,5 +63,11 @@ struct Mesh2D {
 struct Mesh3D {
 
     std::vector <Vertex3D> vertices;
+    std::vector <uint32_t> indices;
+};
+
+struct Mesh3DNorm {
+
+    std::vector <Vertex3DNorm> vertices;
     std::vector <uint32_t> indices;
 };

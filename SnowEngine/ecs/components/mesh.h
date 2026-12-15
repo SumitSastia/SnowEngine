@@ -4,7 +4,7 @@
 
 #include "SnowEngine/renderer/mesh.h"
 
-struct MeshComponent {
+struct Mesh {
     
     std::vector <uint32_t> meshIDs;
 };

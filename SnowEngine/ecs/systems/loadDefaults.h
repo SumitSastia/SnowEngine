@@ -4,9 +4,10 @@
 
 void loadDefaultMaterials(ResourceManager& context) {
 
-    const uint32_t testShaderID = context.shaderManager.getID("test3D");
+    const uint32_t testShaderID = context.shaderManager.getHandle("test3D");
 
-    const struct Material testMaterial { testShaderID };
+    struct MaterialData testMaterial;
+    testMaterial.shaderID = testShaderID;
 
     context.materialManager.loadMaterial(testMaterial);
 }
