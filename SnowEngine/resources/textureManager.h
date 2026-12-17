@@ -15,7 +15,7 @@ class TextureManager {
 public:
 
     // TextureHandle load(const uint32_t hexColor);
-    TextureHandle load(const std::string& path, const bool isRGB = false);
+    TextureHandle load(const std::string& path, const gfx::GL_INTERNAL_FORMATS format);
 
     const Texture& get(const TextureHandle handle) const;
 

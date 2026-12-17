@@ -6,70 +6,126 @@
 
 namespace gfx::uniforms {
 
-    void bindLight(
-        const uint32_t materialID,
-        const Matrix4& model,
-        const ShaderManager& shaderManager,
-        const MaterialManager& materialManager
-    ) {
-        const MaterialData& material = materialManager.get(materialID);
-        const Shader&       shader   = shaderManager.get(material.shaderID);
-
-        shader.use();
-        shader.setMat4("model", model);
-        shader.setVec3("lightColor", material.baseColor);
-    }
-
     void bindMesh(
-        const uint32_t materialID,
+        const Material& material,
         const Matrix4& model,
         const ShaderManager& shaderManager,
         const MaterialManager& materialManager,
         const TextureManager& textureManager
     ) {
-        const MaterialData& material = materialManager.get(materialID);
-        const Shader& shader = shaderManager.get(material.shaderID);
-
-        shader.use();
-        shader.setMat4("model", model);
-        shader.setMat3("normalMatrix", model.getNormal());
-
         uint32_t textureUnit = 0U;
 
-        if (material.albedo) {
-            
-            shader.setInt("albedo", textureUnit);
-            textureManager.get(material.albedo).bind(textureUnit++);
-        }
-        if (material.normal) {
+        switch (material.type) {
 
-            shader.setInt("normal", textureUnit);
-            textureManager.get(material.normal).bind(textureUnit++);
-        }
+            case gfx::materials::PHONG:
+            {
+                const MaterialPhong& mat = materialManager.getPhong(material.materialID);
+                const Shader& shader = shaderManager.get(mat.shaderID);
 
-        // Phong
-        if (material.specular) {
+                shader.use();
+                shader.setMat4("model", model);
+                shader.setMat3("normalMatrix", model.getNormal());
 
-            shader.setInt("specular", textureUnit);
-            textureManager.get(material.specular).bind(textureUnit++);
-        }
+                if (mat.albedo) {
 
-        // PBR
-        if (material.metallic) {
+                    shader.setInt("albedo", textureUnit);
+                    textureManager.get(mat.albedo).bind(textureUnit++);
+                }
+                if (mat.normal) {
 
-            shader.setInt("metallic", textureUnit);
-            textureManager.get(material.metallic).bind(textureUnit++);
-        }
-        if (material.roughness) {
+                    shader.setInt("normal", textureUnit);
+                    textureManager.get(mat.normal).bind(textureUnit++);
+                }
+                if (mat.specular) {
 
-            shader.setInt("roughness", textureUnit);
-            textureManager.get(material.roughness).bind(textureUnit++);
-        }
-        if (material.height) {
+                    shader.setInt("specular", textureUnit);
+                    textureManager.get(mat.specular).bind(textureUnit++);
+                }
+                break;
+            }
 
-            shader.setFloat("height_scale", 0.05f);
-            shader.setInt("height", textureUnit);
-            textureManager.get(material.height).bind(textureUnit++);
-        }
+            case gfx::materials::PBR:
+            {
+                const MaterialPBR& mat = materialManager.getPBR(material.materialID);
+                const Shader& shader = shaderManager.get(mat.shaderID);
+
+                shader.use();
+                shader.setMat4("model", model);
+                shader.setMat3("normalMatrix", model.getNormal());
+
+                if (mat.albedo) {
+
+                    shader.setInt("albedo", textureUnit);
+                    textureManager.get(mat.albedo).bind(textureUnit++);
+                }
+                if (mat.normal) {
+
+                    shader.setInt("normal", textureUnit);
+                    textureManager.get(mat.normal).bind(textureUnit++);
+                }
+
+                if (mat.metallic) {
+
+                    shader.setInt("metallic", textureUnit);
+                    textureManager.get(mat.metallic).bind(textureUnit++);
+                }
+                if (mat.roughness) {
+
+                    shader.setInt("roughness", textureUnit);
+                    textureManager.get(mat.roughness).bind(textureUnit++);
+                }
+                if (mat.ao) {
+
+                    shader.setInt("ao", textureUnit);
+                    textureManager.get(mat.ao).bind(textureUnit++);
+                }
+                if (mat.height) {
+
+                    shader.setFloat("height_scale", 0.05f);
+                    shader.setInt("height", textureUnit);
+                    textureManager.get(mat.height).bind(textureUnit++);
+                }
+                break;
+            }
+
+            case gfx::materials::ARM_PBR:
+            {
+                const MaterialPBR_ARM& mat = materialManager.getPBR_ARM(material.materialID);
+                const Shader& shader = shaderManager.get(mat.shaderID);
+
+                shader.use();
+                shader.setMat4("model", model);
+                shader.setMat3("normalMatrix", model.getNormal());
+
+                if (mat.albedo) {
+
+                    shader.setInt("albedo", textureUnit);
+                    textureManager.get(mat.albedo).bind(textureUnit++);
+                }
+                if (mat.normal) {
+
+                    shader.setInt("normal", textureUnit);
+                    textureManager.get(mat.normal).bind(textureUnit++);
+                }
+
+                if (mat.armMap) {
+
+                    shader.setInt("armMap", textureUnit);
+                    textureManager.get(mat.armMap).bind(textureUnit++);
+                }
+                break;
+            }
+
+            case gfx::materials::COLORED:
+            {
+                const MaterialPhong& mat = materialManager.getPhong(material.materialID);
+                const Shader& shader = shaderManager.get(mat.shaderID);
+
+                shader.use();
+                shader.setMat4("model", model);
+                shader.setVec3("color", mat.baseColor);
+                break;
+            }
+        }        
     }
 }

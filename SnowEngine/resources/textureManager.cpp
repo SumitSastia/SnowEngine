@@ -17,40 +17,7 @@ const TextureHandle TextureManager::getTexID() {
     return lastFreeTexture++;
 }
 
-// TextureHandle TextureManager::load(const uint32_t hexColor) {
-    
-//     // CHECKING IF THE COLOR ALREADY EXISTS
-//     auto it = colorLookUp.find(hexColor);
-
-//     if (it != colorLookUp.end()) {
-//         return it->second;
-//     }
-
-//     // NEW COLOR TEXTURE
-//     const TextureHandle handle = this->getTexID();
-
-//     // DEBUG: Tracks the time taken to load the Texture
-//     Timer::getGlobal().startInterval();
-
-//     loadedTextures.try_emplace(handle);
-//     Texture& newTexture = loadedTextures.at(handle);
-
-//     newTexture.load(hexColor);
-//     newTexture.compile(gfx::RGBA, false);
-
-//     // DEBUG: Append the initData into the vector
-//     initData.push_back({
-//         std::to_string(hexColor),
-//         handle,
-//         Timer::getGlobal().endInterval()
-//     });
-
-//     colorLookUp.insert({ hexColor, handle });
-
-//     return handle;
-// }
-
-TextureHandle TextureManager::load(const std::string& path, const bool isRGB) {
+TextureHandle TextureManager::load(const std::string& path, const gfx::GL_INTERNAL_FORMATS format) {
 
     const std::string index = getFileName(path);
 
@@ -71,7 +38,7 @@ TextureHandle TextureManager::load(const std::string& path, const bool isRGB) {
     Texture& newTexture = loadedTextures.at(handle);
 
     newTexture.load(directoryPath + path);
-    newTexture.compile(isRGB? gfx::RGBA : gfx::SRGBA);
+    newTexture.compile(format);
 
     // DEBUG: Append the initData into the vector
     initData.push_back({

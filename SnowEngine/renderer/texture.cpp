@@ -28,7 +28,7 @@ Texture::~Texture() {
 
 void Texture::load(const std::string& path) {
 
-    pixelData = stbi_load(path.c_str(), &width, &height, nullptr, 4);
+    pixelData = stbi_load(path.c_str(), &width, &height, &channels, 0);
 
     if (!pixelData) {
         Logger::abort("FAILED TO LOAD TEXTURE FILE!\n filePath: {}", path);
@@ -41,7 +41,7 @@ void Texture::bind(const GLuint textureUnit) const {
     glBindTexture(GL_TEXTURE_2D, textureID);
 }
 
-void Texture::compile(const gfx::TextureInternalFormats format, bool generateMipMaps) {
+void Texture::compile(const gfx::GL_INTERNAL_FORMATS format, bool generateMipMaps) {
 
     glBindTexture(GL_TEXTURE_2D, textureID);
 
@@ -51,25 +51,34 @@ void Texture::compile(const gfx::TextureInternalFormats format, bool generateMip
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 
+    GLenum dataFormat;
+
+    switch (channels) {
+
+        case 1: dataFormat = GL_RED;  break;
+        case 2: dataFormat = GL_RG;   break;
+        case 3: dataFormat = GL_RGB;  break;
+        case 4: dataFormat = GL_RGBA; break;
+
+        default: Logger::abort("TEXTURE_COMPILATION_ERROR: UNSUPPORTED IMAGE-FORMAT");
+    }
+
     glTexImage2D(
         GL_TEXTURE_2D,
         0,
-        format,
+        gfx::internalFormats[format],
         width,
         height,
         0,
-        GL_RGBA,
-        GL_UNSIGNED_BYTE,
+        dataFormat,
+        gfx::dataType[format],
         pixelData
     );
 
     if (generateMipMaps)
         glGenerateMipmap(GL_TEXTURE_2D);
 
-    if (width > 1 && height > 1)
-        stbi_image_free(pixelData);
-    else
-        delete pixelData;
+    stbi_image_free(pixelData);
 
     pixelData = nullptr;
 }

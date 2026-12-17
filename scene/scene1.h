@@ -21,5 +21,9 @@ private:
 
     Entity box;
     Entity box2;
+
+    Entity floor;
+    Entity wall;
+
     Entity light;
 };

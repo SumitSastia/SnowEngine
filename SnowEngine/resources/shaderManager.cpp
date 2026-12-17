@@ -69,15 +69,34 @@ const std::vector <DefaultShaders> default_shaders = {
 
     // 3D Shaders
 
-    { "test3D",   "ecs/generic3d.vert", "ecs/test.frag" },
+    { "test3D",   "ecs/generic3d.vert", "ecs/test.frag"   },
     { "light3D",  "lights/ecs.vert",    "lights/ecs.frag" },
-    { "albedo3D", "ecs/generic3d.vert", "ecs/albedo.frag" },
 
-    { "phong3D", "ecs/generic3d.vert", "obj3d/phong.frag" },
+    { "color3D",  "obj3d/simple3d.vert", "color/color.frag"  },
+    { "albedo3D", "obj3d/albedo3d.vert", "color/albedo.frag" },
     
-    { "pbr3D",       "ecs/generic3d.vert",  "obj3d/pbr.frag" },
-    { "pbrNorm3D",   "ecs/norm3d.vert",     "obj3d/normPbr.frag" },
-    { "pbrHeight3D", "obj3d/height3d.vert", "obj3d/height3d.frag" },
+    { "phong3D",       "obj3d/generic3d.vert", "phong/phong.frag"       },
+    { "phongNorm3D",   "obj3d/norm3d.vert",    "phong/normPhong.frag"   },
+    { "phongHeight3D", "obj3d/height3d.vert",  "phong/heightPhong.frag" },
+    
+    { "pbr3D",       "obj3d/generic3d.vert", "pbr/pbr.frag"     },
+    { "pbrNorm3D",   "obj3d/norm3d.vert",    "pbr/normPbr.frag" },
+    { "pbrAO3D",     "obj3d/norm3d.vert",    "pbr/aoPbr.frag"   },
+    { "pbrARM3D",    "obj3d/norm3d.vert",    "pbr/armPbr.frag"  },
+    { "pbrHeight3D", "obj3d/height3d.vert",  "pbr/height.frag"  },
+
+    { "color2D",  "obj2d/simple2d.vert", "color/color.frag"  },
+    { "albedo2D", "obj2d/albedo2d.vert", "color/albedo.frag" },
+
+    { "phong2D",       "obj2d/generic2d.vert", "phong/phong.frag"       },
+    { "phongNorm2D",   "obj2d/norm2d.vert",    "phong/normPhong.frag"   },
+    { "phongHeight2D", "obj2d/height2d.vert",  "phong/heightPhong.frag" },
+    
+    { "pbr2D",       "obj2d/generic2d.vert", "pbr/pbr.frag"     },
+    { "pbrNorm2D",   "obj2d/norm2d.vert",    "pbr/normPbr.frag" },
+    { "pbrAO2D",     "obj2d/norm2d.vert",      "pbr/aoPbr.frag" },
+    { "pbrARM2D",    "obj2d/norm2d.vert",    "pbr/armPbr.frag"  },
+    { "pbrHeight2D", "obj2d/height2d.vert",  "pbr/height.frag"  },
 
     // { "phong3D",     "ecs/generic3d.vert",  "ecs/phong.frag" },
     // { "phongNorm3D", "ecs/norm3d.vert",     "ecs/normPhong.frag" },
@@ -117,19 +136,19 @@ const std::vector <DefaultShaders> default_shaders = {
     { "wireframe3D", "wireframe/generic3d.vert", "wireframe/wireframe.frag" },
     { "skybox", "cubeMap/env.vert", "cubeMap/env.frag" },
 
-    { "particle_colored",  "obj2d/particle.vert", "obj2d/particle_colored.frag" },
-    { "particle_textured", "obj2d/particle.vert", "obj2d/particle_textured.frag" },
+    { "particle_colored",  "particles/particle.vert", "particles/particle_colored.frag" },
+    { "particle_textured", "particles/particle.vert", "particles/particle_textured.frag" },
 
-    { "softParticle_colored",  "obj2d/particle.vert", "obj2d/particle_colored_soft.frag" },
-    { "softParticle_textured", "obj2d/particle.vert", "obj2d/particle_textured_soft.frag" },
+    { "softParticle_colored",  "particles/particle.vert", "particles/particle_colored_soft.frag" },
+    { "softParticle_textured", "particles/particle.vert", "particles/particle_textured_soft.frag" },
 
-    { "particleInst_colored",  "obj2d/instance.vert", "obj2d/particle_colored.frag" },
-    { "particleInst_textured", "obj2d/instance.vert", "obj2d/particle_textured.frag" },
+    { "particleInst_colored",  "particles/instance.vert", "particles/particle_colored.frag" },
+    { "particleInst_textured", "particles/instance.vert", "particles/particle_textured.frag" },
 
-    { "softParticleInst_colored",  "obj2d/instance.vert", "obj2d/particle_colored_soft.frag" },
-    { "softParticleInst_textured", "obj2d/instance.vert", "obj2d/particle_textured_soft.frag" },
+    { "softParticleInst_colored",  "particles/instance.vert", "particles/particle_colored_soft.frag" },
+    { "softParticleInst_textured", "particles/instance.vert", "particles/particle_textured_soft.frag" },
 
-    { "gpu_particles",  "obj2d/gpuParticle.vert", "obj2d/gpuParticle.frag" },
+    { "gpu_particles",  "particles/gpuParticle.vert", "particles/gpuParticle.frag" },
 
     // Shadow
 
